@@ -1,0 +1,44 @@
+{
+  "name": "mathcraft-th",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "MathCraft TH — SaveMyExams-inspired Thai A-Level & High School Mathematics learning and practice SPA",
+  "engines": {
+    "node": ">=22.22.2"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "typecheck": "tsc --noEmit",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "verify": "npm run typecheck && npm run build && npm test && npm run test:e2e"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-sans-thai": "^5.3.1",
+    "@fontsource/sarabun": "^5.3.1",
+    "katex": "^0.19.1",
+    "lucide-react": "^1.91.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "jsdom": "^31.3.0",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

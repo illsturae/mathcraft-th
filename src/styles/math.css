@@ -1,0 +1,147 @@
+/* ==========================================================================
+   MathCraft TH — Offline KaTeX Math Rendering & FormulaCard Styles
+   Loaded AFTER katex/dist/katex.min.css
+   ========================================================================== */
+
+.math-inline {
+  display: inline;
+  margin-inline: 0.08em;
+}
+
+/* Display wrapper uses <span> styled as block so nesting inside <p>/<li>/<td> stays valid HTML5 */
+.math-display-wrap {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.55rem 0.85rem;
+  margin-block: 0.75rem;
+  background-color: var(--bg-code-math);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  -webkit-overflow-scrolling: touch;
+}
+
+.math-display-wrap--bare {
+  background-color: transparent;
+  border: none;
+  padding-inline: 0;
+  padding-block: 0.35rem;
+  margin-block: 0.25rem;
+}
+
+.math-display-wrap .katex-display {
+  margin: 0.2em 0;
+  min-width: max-content;
+}
+
+.katex {
+  font-size: 1.08em;
+  color: inherit;
+}
+
+.katex .text {
+  font-family: var(--font-ui);
+}
+
+.math-error-fallback {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  color: var(--semantic-crimson);
+  background-color: var(--semantic-crimson-bg);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+}
+
+/* ---------- FormulaCard ---------- */
+.formula-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.formula-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1.1rem;
+  background-color: var(--bg-surface-alt);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.formula-card__title-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.formula-card__title {
+  margin: 0;
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.formula-card__pin-btn {
+  flex-shrink: 0;
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.formula-card__pin-btn[aria-pressed='true'] {
+  background-color: var(--accent-cobalt-soft);
+  color: var(--accent-cobalt);
+  border-color: var(--accent-cobalt-border);
+}
+
+.formula-card__body {
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.formula-card__description {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+}
+
+.formula-card__variables {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: var(--text-sm);
+  color: var(--ink-primary);
+}
+
+.formula-card__condition {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  font-size: var(--text-xs);
+  color: var(--ink-secondary);
+  background-color: var(--bg-code-math);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.formula-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.75rem 1.1rem;
+  border-top: 1px solid var(--border-subtle);
+}

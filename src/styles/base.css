@@ -1,0 +1,279 @@
+/* ==========================================================================
+   MathCraft TH — Base Reset, Thai Typography, Accessibility & Print Rules
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background-color: var(--bg-page);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  color: var(--ink-primary);
+  background-color: var(--bg-page);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+/* Thai-Safe Editorial Headings — Never use negative letter-spacing on Thai scripts */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--ink-primary);
+  font-family: var(--font-ui);
+  line-height: var(--leading-heading);
+  font-weight: 700;
+  letter-spacing: 0;
+  margin-top: 0;
+  margin-bottom: var(--space-3);
+  overflow-wrap: break-word;
+}
+
+h1 {
+  font-size: var(--text-3xl);
+}
+
+h2 {
+  font-size: var(--text-2xl);
+}
+
+h3 {
+  font-size: var(--text-xl);
+}
+
+h4 {
+  font-size: var(--text-lg);
+}
+
+p {
+  margin-top: 0;
+  margin-bottom: var(--space-4);
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+ul,
+ol {
+  margin-top: 0;
+  margin-bottom: var(--space-4);
+  padding-inline-start: 1.35rem;
+}
+
+li {
+  line-height: var(--leading-body);
+}
+
+a {
+  color: var(--accent-cobalt);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+  transition: color var(--dur-fast) var(--ease-standard);
+}
+
+a:hover {
+  color: var(--accent-cobalt-hover);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: var(--leading-ui);
+  color: inherit;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+code,
+kbd,
+pre {
+  font-family: var(--font-mono);
+}
+
+kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.1rem 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink-secondary);
+  background-color: var(--bg-surface-alt);
+  border: 1px solid var(--border-subtle);
+  border-radius: 5px;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--border-subtle);
+  margin-block: var(--space-6);
+}
+
+/* Long-Form Thai Reading Container */
+.prose {
+  font-family: var(--font-reading);
+  font-size: var(--text-prose);
+  line-height: var(--leading-prose);
+  max-width: var(--prose-max-width);
+  color: var(--ink-primary);
+}
+
+.prose p + p {
+  margin-top: var(--space-3);
+}
+
+/* Tabular Numerals for Timers, Counters, OMR Grids, Scores & Lab Readouts */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-secondary {
+  color: var(--ink-secondary);
+}
+
+.text-muted {
+  color: var(--ink-muted);
+}
+
+/* Keyboard Focus Visibility (WCAG 2.4.7 / 1.4.11) */
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+#main-content:focus {
+  outline: none;
+}
+
+#main-content:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+/* Visually Hidden Utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* HashRouter-Safe Skip-to-Main Button */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: var(--z-skip);
+  transform: translateY(-220%);
+  padding: 0.65rem 1rem;
+  min-height: 44px;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink-inverse);
+  background-color: var(--accent-cobalt);
+  border: 2px solid var(--ink-inverse);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-standard);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid var(--ink-primary);
+  outline-offset: 2px;
+}
+
+/* Reduced Motion Guard (WCAG 2.3.3) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Clean Print Stylesheet (Formula Cheat Sheet & Revision Notes) */
+@media print {
+  html,
+  body {
+    background-color: #FFFFFF !important;
+    color: #000000 !important;
+  }
+
+  .app-sidebar,
+  .app-header,
+  .app-footer,
+  .skip-link,
+  .drawer-backdrop,
+  .storage-warning-banner,
+  .no-print {
+    display: none !important;
+  }
+
+  .app-shell {
+    display: block !important;
+  }
+
+  .app-workspace {
+    min-height: auto !important;
+  }
+
+  .app-main {
+    padding: 0 !important;
+  }
+
+  .app-main-inner {
+    max-width: 100% !important;
+  }
+
+  .card,
+  .callout,
+  .formula-card,
+  .math-display-wrap {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    box-shadow: none !important;
+  }
+}

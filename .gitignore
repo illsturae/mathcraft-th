@@ -1,0 +1,65 @@
+# ==============================================================================
+# $HOME Safety Guardrails (/home/antigravity IS $HOME)
+# NEVER commit personal, agent, or sandbox environment dotfiles/dot-directories
+# ==============================================================================
+/.agents/
+/.android/
+/.cache/
+/.config/
+/.dotnet/
+/.gemini/
+/.gnupg/
+/.gradle/
+/.local/
+/.mozilla/
+/.npm/
+/.nv/
+/.pki/
+/.ssh/
+/.vscode/
+/.bash_history
+/.bash_logout
+/.bashrc
+/.gitconfig
+/.ICEauthority
+/.lesshst
+/.node_repl_history
+/.profile
+/.python_history
+/.sudo_as_admin_successful
+/.viminfo
+/.wget-hsts
+/.Xauthority
+/.zsh*
+
+# ==============================================================================
+# Dependencies, Build Output & Tool Caches
+# ==============================================================================
+node_modules/
+dist/
+dist-ssr/
+coverage/
+*.tsbuildinfo
+.vite/
+.vitest/
+
+# Playwright artifacts
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Logs & local environment files
+logs/
+*.log
+npm-debug.log*
+.env
+.env.*
+!.env.example
+
+# OS / Editor scratch
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~

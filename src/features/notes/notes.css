@@ -1,0 +1,729 @@
+/* ==========================================================================
+   MathCraft TH — M4 Revision Notes, Worked Examples, Concept Checks & Formulas
+   Pure Vanilla CSS using Academic Editorial design tokens + Print Media CSS
+   ========================================================================== */
+
+.note-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+@media (min-width: 1120px) {
+  .note-layout {
+    grid-template-columns: minmax(0, 1fr) 230px;
+  }
+}
+
+.note-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.note-actions-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.note-objectives {
+  padding: var(--space-5);
+  background-color: var(--accent-cobalt-soft);
+  border: 1px solid var(--accent-cobalt-border);
+  border-radius: var(--radius-md);
+}
+
+.note-objectives__title {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.note-objectives__list {
+  margin: 0;
+  padding-left: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  color: var(--ink-primary);
+  font-family: var(--font-reading);
+  line-height: var(--leading-prose);
+}
+
+/* Sticky HashRouter-safe Button Table of Contents */
+.note-toc {
+  padding: var(--space-4);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+@media (min-width: 1120px) {
+  .note-toc {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-4));
+  }
+}
+
+.note-toc__title {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--ink-muted);
+  letter-spacing: 0.02em;
+}
+
+.note-toc__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.note-toc__btn {
+  width: 100%;
+  text-align: left;
+  padding: 6px var(--space-2);
+  border: none;
+  border-left: 2px solid transparent;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  line-height: 1.45;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard);
+}
+
+.note-toc__btn:hover {
+  background-color: var(--bg-hover);
+  color: var(--ink-primary);
+  border-left-color: var(--accent-cobalt);
+}
+
+/* Revision Note Sections */
+.note-section {
+  scroll-margin-top: calc(var(--header-height) + var(--space-4));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.note-section__heading {
+  margin: 0;
+  font-size: var(--text-xl);
+  color: var(--ink-primary);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.note-prose-p {
+  margin: 0;
+  font-family: var(--font-reading);
+  font-size: var(--text-prose);
+  line-height: var(--leading-prose);
+  color: var(--ink-primary);
+}
+
+.note-bullet-list {
+  margin: 0;
+  padding-left: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-family: var(--font-reading);
+  font-size: var(--text-prose);
+  line-height: var(--leading-prose);
+  color: var(--ink-primary);
+}
+
+.note-math-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.note-math-block__label {
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+  text-align: center;
+  margin: 0;
+}
+
+.note-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.note-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+}
+
+.note-table th {
+  background-color: var(--bg-surface-alt);
+  color: var(--ink-primary);
+  font-weight: 700;
+  text-align: left;
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.note-table td {
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: top;
+  color: var(--ink-primary);
+}
+
+.note-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Worked Example Stepper */
+.worked-example {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--accent-cobalt);
+  border-radius: var(--radius-md);
+}
+
+.worked-example__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.worked-example__title {
+  margin: 0;
+  font-size: var(--text-lg);
+  color: var(--ink-primary);
+}
+
+.worked-example__problem {
+  padding: var(--space-4);
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-reading);
+  font-size: var(--text-prose);
+  line-height: var(--leading-prose);
+}
+
+.worked-example__strategy {
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+  margin: 0;
+}
+
+.worked-example__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.worked-example__progress {
+  margin-left: auto;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.worked-example__steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.worked-example__step {
+  padding: var(--space-4);
+  background-color: var(--bg-code-math);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.worked-example__step-head {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--accent-cobalt);
+}
+
+.worked-example__step-tip {
+  font-size: var(--text-xs);
+  color: var(--semantic-amber-dark);
+  margin: 0;
+}
+
+.worked-example__answer {
+  padding: var(--space-4);
+  background-color: var(--semantic-emerald-bg);
+  border: 1px solid var(--semantic-emerald-border);
+  border-radius: var(--radius-sm);
+}
+
+.worked-example__answer-label {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--semantic-emerald);
+  margin-bottom: var(--space-1);
+}
+
+/* Inline Concept Check */
+.concept-check {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--semantic-emerald);
+  border-radius: var(--radius-md);
+}
+
+.concept-check__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.concept-check__title {
+  margin: 0;
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.concept-check__options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.concept-check__option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-page);
+  cursor: pointer;
+  min-height: 44px;
+  transition: background-color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard);
+}
+
+.concept-check__option:hover {
+  background-color: var(--bg-hover);
+}
+
+.concept-check__option.is-selected {
+  background-color: var(--accent-cobalt-soft);
+  border-color: var(--accent-cobalt);
+}
+
+.concept-check__feedback {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+}
+
+.concept-check__feedback--correct {
+  background-color: var(--semantic-emerald-bg);
+  border: 1px solid var(--semantic-emerald-border);
+  color: var(--ink-primary);
+}
+
+.concept-check__feedback--wrong {
+  background-color: var(--semantic-crimson-bg);
+  border: 1px solid var(--semantic-crimson-border);
+  color: var(--ink-primary);
+}
+
+.concept-check__feedback--warn {
+  background-color: var(--semantic-amber-bg);
+  border: 1px solid var(--semantic-amber-border);
+  color: var(--ink-primary);
+}
+
+/* Embedded Interactive Lab Slot */
+.embedded-lab-slot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  background-color: var(--bg-surface-alt);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.embedded-lab-slot__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.embedded-lab-slot__caption {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+}
+
+.note-footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* Formula Cheat Sheet Page */
+.formulas-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.formulas-toolbar__left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.formulas-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  background-color: var(--bg-surface-alt);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.formulas-tab-btn {
+  min-height: 40px;
+  padding: var(--space-1) var(--space-4);
+  border: 1px solid transparent;
+  border-radius: calc(var(--radius-md) - 2px);
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.formulas-tab-btn[aria-selected='true'] {
+  background-color: var(--bg-surface);
+  color: var(--accent-cobalt);
+  border-color: var(--accent-cobalt-border);
+  box-shadow: var(--shadow-xs);
+}
+
+.formulas-select {
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+}
+
+.formulas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: var(--space-4);
+}
+
+/* Interactive Lesson Journey Bar */
+.lesson-journey {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.lesson-journey__step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-page);
+  color: var(--ink-secondary);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard);
+}
+
+.lesson-journey__step:hover {
+  background-color: var(--bg-hover);
+  color: var(--ink-primary);
+}
+
+.lesson-journey__step.is-done {
+  background-color: var(--semantic-emerald-bg);
+  border-color: var(--semantic-emerald-border);
+  color: var(--semantic-emerald);
+}
+
+/* Brilliant-Style Inline Guided Discovery Checkpoint */
+.guided-discovery {
+  scroll-margin-top: calc(var(--header-height) + var(--space-4));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--accent-cobalt-border);
+  border-left: 4px solid var(--accent-cobalt);
+  box-shadow: var(--shadow-xs);
+}
+
+.guided-discovery.is-solved {
+  border-color: var(--semantic-emerald-border);
+  border-left-color: var(--semantic-emerald);
+}
+
+.guided-discovery__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.guided-discovery__title-group {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--accent-cobalt);
+}
+
+.guided-discovery.is-solved .guided-discovery__title-group {
+  color: var(--semantic-emerald);
+}
+
+.guided-discovery__title {
+  margin: 0;
+  font-size: var(--text-lg);
+  color: var(--ink-primary);
+}
+
+.guided-discovery__reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-page);
+  color: var(--ink-secondary);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.guided-discovery__reset:hover {
+  background-color: var(--bg-hover);
+  color: var(--ink-primary);
+}
+
+.guided-discovery__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: center;
+}
+
+@media (min-width: 720px) {
+  .guided-discovery__grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+}
+
+.guided-discovery__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-page);
+}
+
+.guided-discovery__controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.guided-discovery__prompt {
+  margin: 0;
+  font-family: var(--font-reading);
+  font-size: var(--text-sm);
+  line-height: var(--leading-prose);
+  color: var(--ink-primary);
+}
+
+.guided-discovery__slider {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: var(--text-xs);
+  color: var(--ink-secondary);
+}
+
+.guided-discovery__slider input[type='range'] {
+  width: 100%;
+  accent-color: var(--accent-cobalt);
+  cursor: pointer;
+}
+
+.guided-discovery__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.guided-discovery__chip {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.guided-discovery__chip.is-active {
+  background-color: var(--accent-cobalt);
+  border-color: var(--accent-cobalt);
+  color: var(--ink-inverse);
+}
+
+.guided-discovery__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.guided-discovery__success {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--semantic-emerald);
+}
+
+.guided-discovery__hint {
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+}
+
+/* Clean Print CSS for Revision Notes & Formula Cheat Sheet */
+@media print {
+  .app-sidebar,
+  .app-header,
+  .app-footer,
+  .skip-link,
+  .nav-drawer-toggle,
+  [data-testid='nav-drawer-toggle'],
+  .note-toc,
+  .note-actions-bar,
+  .lesson-journey,
+  .guided-discovery__reset,
+  .note-footer-nav,
+  .formulas-toolbar,
+  .formula-card__pin-btn,
+  .formula-card__footer {
+    display: none !important;
+  }
+
+  .app-shell,
+  .app-workspace,
+  .app-main {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .formula-card,
+  .note-section,
+  .worked-example {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    box-shadow: none !important;
+  }
+}

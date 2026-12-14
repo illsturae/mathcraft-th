@@ -1,0 +1,127 @@
+/* ==========================================================================
+   MathCraft TH — M5 Interactive KaTeX Flashcards Vanilla CSS
+   Pure Vanilla CSS using Academic Editorial design tokens (zero 3D clip bugs)
+   ========================================================================== */
+
+.flashcards-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-5);
+}
+
+.flashcards-toolbar__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: end;
+}
+
+.flashcards-toolbar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.flashcard-stage {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.flashcard-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.flashcard-surface {
+  min-height: 290px;
+  padding: var(--space-6);
+  background-color: var(--bg-surface);
+  border: 2px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.flashcard-surface[data-flipped='true'] {
+  border-color: var(--accent-cobalt-border);
+  background-color: var(--bg-code-math);
+}
+
+.flashcard-face-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.flashcard-face-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  justify-content: center;
+  flex: 1;
+}
+
+.flashcard-prompt {
+  margin: 0;
+  font-family: var(--font-reading);
+  font-size: var(--text-lg);
+  line-height: var(--leading-prose);
+  color: var(--ink-primary);
+}
+
+.flashcard-example {
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+}
+
+.flashcard-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.flashcard-nav-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.flashcard-rating-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--space-2);
+}
+
+.flashcard-shortcut-hint {
+  text-align: center;
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+  margin: 0;
+}
