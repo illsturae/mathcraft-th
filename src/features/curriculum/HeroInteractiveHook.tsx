@@ -175,11 +175,12 @@ export function HeroInteractiveHook() {
           {/* Vertex point */}
           <circle cx={sx(h)} cy={sy(k)} r="6" fill="#F59E0B" stroke="#101B32" strokeWidth="2" />
           <text
-            x={sx(h) + 10}
-            y={Math.max(18, Math.min(H - 10, sy(k) - 10))}
+            x={sx(h)}
+            y={Math.min(H - 8, sy(k) + 20)}
             fill="#FDE68A"
             fontSize="12"
             fontWeight="700"
+            textAnchor="middle"
           >
             ({h}, {k})
           </text>

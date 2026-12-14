@@ -545,6 +545,12 @@
   padding-top: var(--space-1);
 }
 
+.flagship-hero__actions .btn {
+  padding-left: 0.9rem;
+  padding-right: 0.9rem;
+  font-size: var(--text-xs);
+}
+
 .flagship-hero__cta-primary {
   background-color: var(--accent-cobalt);
   border-color: var(--accent-cobalt);

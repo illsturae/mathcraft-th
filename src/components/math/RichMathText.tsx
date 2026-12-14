@@ -159,9 +159,22 @@ export interface RichMathTextProps {
   'data-testid'?: string;
 }
 
+function renderFormattedText(value: string) {
+  if (!value.includes('**')) {
+    return value;
+  }
+  const parts = value.split(/\*\*([^*]+)\*\*/g);
+  if (parts.length === 1) {
+    return value;
+  }
+  return parts.map((part, idx) =>
+    idx % 2 === 1 ? <strong key={idx}>{part}</strong> : <Fragment key={idx}>{part}</Fragment>,
+  );
+}
+
 /**
  * Renders mixed Thai prose and KaTeX formulas safely.
- * Plain text segments are ALWAYS rendered as React text nodes (auto-escaped, zero `dangerouslySetInnerHTML`).
+ * Plain text segments are ALWAYS rendered as React text/strong nodes (auto-escaped, zero `dangerouslySetInnerHTML`).
  */
 export function RichMathText({
   text,
@@ -175,7 +188,7 @@ export function RichMathText({
     <Tag className={className} data-testid={testId}>
       {tokens.map((token, index) => {
         if (token.type === 'text') {
-          return <Fragment key={index}>{token.value}</Fragment>;
+          return <Fragment key={index}>{renderFormattedText(token.value)}</Fragment>;
         }
         if (token.type === 'display') {
           return <MathFormula key={index} latex={token.value} displayMode />;
