@@ -3,5 +3,7 @@ export { WorkedExampleStepper } from './WorkedExampleStepper';
 export { ConceptCheckCard } from './ConceptCheckCard';
 export { EmbeddedLabSlot } from './EmbeddedLabSlot';
 export { GuidedMicroChallenge } from './GuidedMicroChallenge';
+export { VisualProofCinema } from './VisualProofCinema';
+export { BrilliantLessonPlayer } from './BrilliantLessonPlayer';
 export { RevisionNotePage } from './RevisionNotePage';
 export { FormulaSheetPage } from './FormulaSheetPage';

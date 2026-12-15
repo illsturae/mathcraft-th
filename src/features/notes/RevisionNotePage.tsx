@@ -1,6 +1,16 @@
-import { useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Bookmark, CheckCircle2, ClipboardList, Clock, Compass } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Bookmark,
+  BookOpen,
+  CheckCircle2,
+  ClipboardList,
+  Clock,
+  Compass,
+  Layers,
+} from 'lucide-react';
 import type { CalloutVariant, NoteBlock } from '../../types';
 import { ROUTES, buildNotePath, buildPracticePath } from '../../app/routes';
 import { Badge } from '../../components/ui/Badge';
@@ -18,10 +28,12 @@ import {
   matchesExamTrack,
 } from '../../data/curriculum';
 import { useProgress } from '../../storage';
+import { BrilliantLessonPlayer } from './BrilliantLessonPlayer';
 import { ConceptCheckCard } from './ConceptCheckCard';
 import { EmbeddedLabSlot } from './EmbeddedLabSlot';
 import { GuidedMicroChallenge } from './GuidedMicroChallenge';
 import { NoteToc } from './NoteToc';
+import { VisualProofCinema } from './VisualProofCinema';
 import { WorkedExampleStepper } from './WorkedExampleStepper';
 import './notes.css';
 
@@ -97,11 +109,12 @@ function renderNoteBlock(block: NoteBlock, index: number) {
 
 /**
  * Interactive Guided Revision Note Page (`/notes/:topicId/:subtopicId`, F16).
- * Pairs IPST 2560 conceptual clarity with a Brilliant-style inline visual discovery checkpoint,
- * step-by-step worked examples, concept checks, and embedded math labs.
+ * Combines SaveMyExams Reading View, Brilliant.org Step-by-Step Course Mode,
+ * and 3Blue1Brown-style Animated Visual Proofs across all 18 IPST 2560 subtopics.
  */
 export function RevisionNotePage() {
   const { topicId = '', subtopicId = '' } = useParams<{ topicId: string; subtopicId: string }>();
+  const [searchParams, setSearchParams] = useSearchParams();
   const {
     store,
     setActiveTrack,
@@ -110,6 +123,24 @@ export function RevisionNotePage() {
     toggleFormulaPin,
   } = useProgress();
   const [discoverySolvedMap, setDiscoverySolvedMap] = useState<Record<string, boolean>>({});
+  const [viewMode, setViewMode] = useState<'reading' | 'interactive'>(() =>
+    searchParams.get('mode') === 'interactive' ? 'interactive' : 'reading',
+  );
+
+  useEffect(() => {
+    setViewMode(searchParams.get('mode') === 'interactive' ? 'interactive' : 'reading');
+  }, [searchParams, topicId, subtopicId]);
+
+  const switchViewMode = (nextMode: 'reading' | 'interactive') => {
+    setViewMode(nextMode);
+    const nextParams = new URLSearchParams(searchParams);
+    if (nextMode === 'interactive') {
+      nextParams.set('mode', 'interactive');
+    } else {
+      nextParams.delete('mode');
+    }
+    setSearchParams(nextParams, { replace: true });
+  };
 
   const topic = getTopicById(topicId);
   const note = getNoteByTopicAndId(topicId, subtopicId);
@@ -147,6 +178,7 @@ export function RevisionNotePage() {
   const nextNote = currentIdx >= 0 && currentIdx < siblingNotes.length - 1 ? siblingNotes[currentIdx + 1] : null;
 
   const extraTocItems: Array<{ id: string; labelTh: string }> = [
+    { id: 'note-visual-proof', labelTh: 'แอนิเมชันพิสูจน์ 3b1b' },
     { id: 'note-guided-discovery', labelTh: 'ภารกิจทดลองก่อนจำสูตร' },
   ];
   if (note.formulaCards.length > 0) extraTocItems.push({ id: 'note-formulas', labelTh: 'สูตรสำคัญประจำหัวข้อ' });
@@ -236,76 +268,119 @@ export function RevisionNotePage() {
           </Link>
         </div>
 
-        <div className="lesson-journey" role="navigation" aria-label="ขั้นตอนการเรียนบทย่อยนี้">
+        {/* SaveMyExams Reading Mode <-> Brilliant Step-by-Step Interactive Mode Switcher */}
+        <div className="note-mode-switch" role="tablist" aria-label="เลือกรูปแบบการเรียน">
           <button
             type="button"
-            className="lesson-journey__step is-done"
-            onClick={() => scrollToTarget('note-objectives-heading')}
+            role="tab"
+            aria-selected={viewMode === 'reading'}
+            data-testid="note-mode-reading"
+            className={`note-mode-switch__btn ${viewMode === 'reading' ? 'is-active' : ''}`}
+            onClick={() => switchViewMode('reading')}
           >
-            <span>1. แนวคิดหลัก</span>
+            <BookOpen size={15} aria-hidden="true" />
+            <span>โหมดชีทสรุปรวม (SaveMyExams View)</span>
           </button>
           <button
             type="button"
-            className={`lesson-journey__step ${isDiscoverySolved ? 'is-done' : ''}`}
-            onClick={() => scrollToTarget('note-guided-discovery')}
+            role="tab"
+            aria-selected={viewMode === 'interactive'}
+            data-testid="note-mode-brilliant"
+            className={`note-mode-switch__btn ${viewMode === 'interactive' ? 'is-active' : ''}`}
+            onClick={() => switchViewMode('interactive')}
           >
-            <span>2. ทดลองสด {isDiscoverySolved ? '✓' : ''}</span>
-          </button>
-          <button
-            type="button"
-            className="lesson-journey__step"
-            onClick={() => scrollToTarget('note-examples')}
-          >
-            <span>3. ตัวอย่างทีละขั้น</span>
-          </button>
-          <button
-            type="button"
-            className={`lesson-journey__step ${isCompleted ? 'is-done' : ''}`}
-            onClick={() => scrollToTarget('note-checks')}
-          >
-            <span>4. เช็กความเข้าใจ {isCompleted ? '✓' : ''}</span>
+            <Layers size={15} aria-hidden="true" />
+            <span>โหมดเรียนทีละด่าน (Brilliant Interactive Mode)</span>
           </button>
         </div>
+
+        {viewMode === 'reading' ? (
+          <div className="lesson-journey" role="navigation" aria-label="ขั้นตอนการเรียนบทย่อยนี้">
+            <button
+              type="button"
+              className="lesson-journey__step is-done"
+              onClick={() => scrollToTarget('note-visual-proof')}
+            >
+              <span>1. แอนิเมชัน 3b1b</span>
+            </button>
+            <button
+              type="button"
+              className={`lesson-journey__step ${isDiscoverySolved ? 'is-done' : ''}`}
+              onClick={() => scrollToTarget('note-guided-discovery')}
+            >
+              <span>2. ทดลองสด {isDiscoverySolved ? '✓' : ''}</span>
+            </button>
+            <button
+              type="button"
+              className="lesson-journey__step"
+              onClick={() => scrollToTarget('note-examples')}
+            >
+              <span>3. ตัวอย่างทีละขั้น</span>
+            </button>
+            <button
+              type="button"
+              className={`lesson-journey__step ${isCompleted ? 'is-done' : ''}`}
+              onClick={() => scrollToTarget('note-checks')}
+            >
+              <span>4. เช็กความเข้าใจ {isCompleted ? '✓' : ''}</span>
+            </button>
+          </div>
+        ) : null}
       </header>
 
-      <div className="note-layout">
-        <div className="note-main">
-          <section className="note-objectives" aria-labelledby="note-objectives-heading">
-            <h2 id="note-objectives-heading" className="note-objectives__title">
-              สิ่งที่ต้องรู้ในบทนี้ (Learning Objectives)
-            </h2>
-            <ul className="note-objectives__list">
-              {note.learningObjectivesTh.map((obj, idx) => (
-                <li key={idx}>
-                  <RichMathText text={obj} />
-                </li>
-              ))}
-            </ul>
-          </section>
+      {viewMode === 'interactive' ? (
+        <BrilliantLessonPlayer
+          key={note.id}
+          topic={topic}
+          note={note}
+          nextNote={nextNote}
+          isCompleted={isCompleted}
+          pinnedFormulaIds={store.pinnedFormulaIds}
+          onToggleComplete={() => toggleSubtopicComplete(note.id)}
+          onToggleFormulaPin={toggleFormulaPin}
+          onExitToReading={() => switchViewMode('reading')}
+        />
+      ) : (
+        <div className="note-layout">
+          <div className="note-main">
+            <section className="note-objectives" aria-labelledby="note-objectives-heading">
+              <h2 id="note-objectives-heading" className="note-objectives__title">
+                สิ่งที่ต้องรู้ในบทนี้ (Learning Objectives)
+              </h2>
+              <ul className="note-objectives__list">
+                {note.learningObjectivesTh.map((obj, idx) => (
+                  <li key={idx}>
+                    <RichMathText text={obj} />
+                  </li>
+                ))}
+              </ul>
+            </section>
 
-          {note.sections.map((section, sectionIdx) => (
-            <div key={section.id} className="editorial-stack">
-              <section
-                id={section.id}
-                className="note-section"
-                aria-labelledby={`sec-heading-${section.id}`}
-              >
-                <h2 id={`sec-heading-${section.id}`} className="note-section__heading">
-                  <RichMathText text={section.headingTh} />
-                </h2>
-                {section.blocks.map((block, idx) => renderNoteBlock(block, idx))}
-              </section>
-              {sectionIdx === 0 ? (
-                <GuidedMicroChallenge
-                  key={`guided-${note.id}`}
-                  topicId={topic.id}
-                  onSolved={() =>
-                    setDiscoverySolvedMap((prev) => ({ ...prev, [note.id]: true }))
-                  }
-                />
-              ) : null}
-            </div>
-          ))}
+            <VisualProofCinema key={`cinema-${note.id}`} topicId={topic.id} headingLevel="h2" />
+
+            {note.sections.map((section, sectionIdx) => (
+              <div key={section.id} className="editorial-stack">
+                <section
+                  id={section.id}
+                  className="note-section"
+                  aria-labelledby={`sec-heading-${section.id}`}
+                >
+                  <h2 id={`sec-heading-${section.id}`} className="note-section__heading">
+                    <RichMathText text={section.headingTh} />
+                  </h2>
+                  {section.blocks.map((block, idx) => renderNoteBlock(block, idx))}
+                </section>
+                {sectionIdx === 0 ? (
+                  <GuidedMicroChallenge
+                    key={`guided-${note.id}`}
+                    topicId={topic.id}
+                    onSolved={() =>
+                      setDiscoverySolvedMap((prev) => ({ ...prev, [note.id]: true }))
+                    }
+                  />
+                ) : null}
+              </div>
+            ))}
 
           {note.formulaCards.length > 0 ? (
             <section id="note-formulas" className="editorial-stack" aria-labelledby="note-formulas-heading">
@@ -392,6 +467,7 @@ export function RevisionNotePage() {
 
         <NoteToc sections={note.sections} extraItems={extraTocItems} />
       </div>
+      )}
     </div>
   );
 }

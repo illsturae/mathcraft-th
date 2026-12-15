@@ -151,21 +151,50 @@ export function MarkSchemePanel({
 
           {solutionMode === 'ipst' ? (
             <>
+              <div className="mark-scheme-legend" aria-label="คำอธิบายรหัสเกณฑ์ให้คะแนน">
+                <span className="mark-code-tag mark-code-tag--method">[M] วิธีทำ/ตั้งสมการ</span>
+                <span className="mark-code-tag mark-code-tag--independent">[B] ขั้นตอน/ค่าอิสระ</span>
+                <span className="mark-code-tag mark-code-tag--accuracy">[A] คำตอบถูกต้องแม่นยำ</span>
+              </div>
+
               <ol className="mark-scheme-steps">
-                {question.markScheme.map((step, idx) => (
-                  <li key={idx} className="mark-scheme-step">
-                    <Badge variant="cobalt" size="sm">
-                      +{step.marks} คะแนน
-                    </Badge>
-                    <div className="editorial-stack" style={{ gap: 'var(--space-2)' }}>
-                      <RichMathText text={`ขั้นที่ ${idx + 1}: ${step.criterionTh}`} />
-                      {step.mathLatex ? <MathFormula latex={step.mathLatex} displayMode /> : null}
-                      {step.explanationTh ? (
-                        <RichMathText as="p" text={step.explanationTh} className="mcq-option__distractor" />
-                      ) : null}
-                    </div>
-                  </li>
-                ))}
+                {question.markScheme.map((step, idx) => {
+                  const totalSteps = question.markScheme.length;
+                  const codeType: 'method' | 'independent' | 'accuracy' =
+                    idx === totalSteps - 1
+                      ? 'accuracy'
+                      : idx === 0
+                        ? 'method'
+                        : idx % 2 === 1
+                          ? 'independent'
+                          : 'method';
+                  const codePrefix =
+                    codeType === 'accuracy' ? 'A' : codeType === 'independent' ? 'B' : 'M';
+                  const markCode = `[${codePrefix}${step.marks}]`;
+
+                  return (
+                    <li key={idx} className="mark-scheme-step">
+                      <div className="mark-scheme-step__badges">
+                        <span
+                          className={`mark-code-tag mark-code-tag--${codeType} tabular-nums`}
+                          data-testid={`mark-scheme-code-${idx}`}
+                        >
+                          {markCode}
+                        </span>
+                        <Badge variant="cobalt" size="sm">
+                          +{step.marks} คะแนน
+                        </Badge>
+                      </div>
+                      <div className="editorial-stack" style={{ gap: 'var(--space-2)' }}>
+                        <RichMathText text={`ขั้นที่ ${idx + 1}: ${step.criterionTh}`} />
+                        {step.mathLatex ? <MathFormula latex={step.mathLatex} displayMode /> : null}
+                        {step.explanationTh ? (
+                          <RichMathText as="p" text={step.explanationTh} className="mcq-option__distractor" />
+                        ) : null}
+                      </div>
+                    </li>
+                  );
+                })}
               </ol>
 
               <p className="note-prose-p" style={{ fontSize: 'var(--text-sm)' }}>

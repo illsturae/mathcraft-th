@@ -29,7 +29,9 @@ export function WorkedExampleStepper({ example }: WorkedExampleStepperProps) {
   return (
     <article className="worked-example" data-testid={`worked-example-${example.id}`}>
       <header className="worked-example__header">
-        <h3 className="worked-example__title">ตัวอย่างโจทย์: {example.titleTh}</h3>
+        <h3 className="worked-example__title">
+          ตัวอย่างโจทย์: <RichMathText text={example.titleTh} />
+        </h3>
         <Badge variant={diffMeta.variant} size="sm">
           {diffMeta.labelTh}
         </Badge>

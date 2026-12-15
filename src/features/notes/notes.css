@@ -686,6 +686,399 @@
   color: var(--ink-muted);
 }
 
+/* ==========================================================================
+   SaveMyExams Reading <-> Brilliant Interactive Mode Switcher
+   ========================================================================== */
+.note-mode-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: var(--space-4);
+  padding: 4px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface-alt);
+  border: 1px solid var(--border-subtle);
+}
+
+@media (max-width: 560px) {
+  .note-mode-switch {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.note-mode-switch__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 42px;
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: calc(var(--radius-md) - 3px);
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard);
+}
+
+.note-mode-switch__btn:hover {
+  color: var(--ink-primary);
+}
+
+.note-mode-switch__btn.is-active {
+  background-color: var(--bg-surface);
+  color: var(--accent-cobalt);
+  border-color: var(--accent-cobalt-border);
+  box-shadow: var(--shadow-xs);
+}
+
+/* ==========================================================================
+   3Blue1Brown / Manim-Inspired Visual Proof Cinema
+   ========================================================================== */
+.visual-cinema {
+  scroll-margin-top: calc(var(--header-height) + var(--space-4));
+  background-color: var(--cinema-bg);
+  color: var(--cinema-ink);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--cinema-border);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  box-shadow: var(--shadow-md);
+}
+
+.visual-cinema__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--cinema-gold);
+  margin-bottom: 4px;
+}
+
+.visual-cinema__title {
+  margin: 0;
+  font-size: var(--text-lg);
+  color: var(--cinema-ink);
+}
+
+.visual-cinema__subtitle {
+  margin: 4px 0 0;
+  font-size: var(--text-xs);
+  color: var(--cinema-muted);
+}
+
+.visual-cinema__stage {
+  background-color: var(--cinema-surface);
+  border: 1px solid var(--cinema-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.cinema-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  background-color: var(--cinema-bg);
+}
+
+.visual-cinema__caption-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background-color: var(--cinema-bg);
+  border: 1px solid var(--cinema-border);
+}
+
+.visual-cinema__eq {
+  padding: 4px 12px;
+  border-radius: var(--radius-sm);
+  background-color: var(--cinema-surface);
+  border: 1px solid var(--cinema-border);
+  color: var(--cinema-cyan);
+  font-size: var(--text-sm);
+  flex-shrink: 0;
+}
+
+.visual-cinema__eq .katex {
+  color: var(--cinema-cyan);
+}
+
+.visual-cinema__caption {
+  margin: 0;
+  font-family: var(--font-reading);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--cinema-ink);
+  flex: 1 1 240px;
+}
+
+.visual-cinema__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.visual-cinema__buttons {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.cinema-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--cinema-border);
+  background-color: var(--cinema-surface);
+  color: var(--cinema-ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard);
+}
+
+.cinema-btn:hover {
+  border-color: var(--cinema-cyan);
+}
+
+.cinema-btn--primary {
+  background-color: var(--accent-cobalt);
+  border-color: var(--accent-cobalt);
+  color: var(--ink-inverse);
+}
+
+.cinema-btn--primary:hover {
+  background-color: var(--accent-cobalt-hover);
+  border-color: var(--accent-cobalt-hover);
+}
+
+.visual-cinema__scrubber {
+  flex: 1 1 200px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--cinema-muted);
+}
+
+.visual-cinema__scrubber input[type='range'] {
+  flex: 1;
+  accent-color: var(--cinema-gold);
+  cursor: pointer;
+}
+
+.visual-cinema__scenes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 6px;
+}
+
+.visual-cinema__scene-btn {
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--cinema-border);
+  background-color: var(--cinema-surface);
+  color: var(--cinema-muted);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard);
+}
+
+.visual-cinema__scene-btn:hover {
+  color: var(--cinema-ink);
+}
+
+.visual-cinema__scene-btn.is-active {
+  border-color: var(--cinema-gold);
+  color: var(--cinema-gold);
+  background-color: rgba(244, 208, 63, 0.08);
+}
+
+/* ==========================================================================
+   Brilliant.org-Style Step-by-Step Interactive Course Player
+   ========================================================================== */
+.brilliant-player {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: 860px;
+}
+
+.brilliant-player__topbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-xs);
+}
+
+.brilliant-segments {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+}
+
+.brilliant-segment {
+  flex: 1;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background-color: var(--bg-surface-alt);
+  cursor: pointer;
+  padding: 0;
+  transition: background-color var(--dur-fast) var(--ease-standard),
+    transform var(--dur-fast) var(--ease-standard);
+}
+
+.brilliant-segment.is-passed {
+  background-color: var(--semantic-emerald);
+}
+
+.brilliant-segment.is-current {
+  background-color: var(--accent-cobalt);
+  transform: scaleY(1.2);
+}
+
+.brilliant-player__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.brilliant-xp {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--semantic-amber-bg);
+  border: 1px solid var(--semantic-amber-border);
+  color: var(--semantic-amber-dark);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.brilliant-step-count {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.brilliant-stage-card {
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+}
+
+.brilliant-card__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.brilliant-card__heading {
+  margin: 0;
+  font-size: var(--text-xl);
+  color: var(--ink-primary);
+}
+
+.brilliant-player__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-xs);
+}
+
+.brilliant-footer-label {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.brilliant-complete {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-4);
+  padding: var(--space-6) var(--space-4);
+}
+
+.brilliant-complete__icon {
+  width: 68px;
+  height: 68px;
+  border-radius: var(--radius-pill);
+  background-color: var(--semantic-emerald-bg);
+  border: 1px solid var(--semantic-emerald-border);
+  color: var(--semantic-emerald);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brilliant-complete__title {
+  margin: 0;
+  font-size: var(--text-2xl);
+  color: var(--ink-primary);
+}
+
+.brilliant-complete__desc {
+  margin: 0;
+  max-width: 56ch;
+  font-family: var(--font-reading);
+  font-size: var(--text-base);
+  line-height: var(--leading-prose);
+  color: var(--ink-secondary);
+}
+
+.brilliant-complete__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
 /* Clean Print CSS for Revision Notes & Formula Cheat Sheet */
 @media print {
   .app-sidebar,
@@ -696,7 +1089,10 @@
   [data-testid='nav-drawer-toggle'],
   .note-toc,
   .note-actions-bar,
+  .note-mode-switch,
   .lesson-journey,
+  .visual-cinema__controls,
+  .visual-cinema__scenes,
   .guided-discovery__reset,
   .note-footer-nav,
   .formulas-toolbar,

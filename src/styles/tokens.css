@@ -36,6 +36,17 @@
   --accent-gold-light: #FDE68A;
   --accent-gold-bg: rgba(217, 119, 6, 0.16);
 
+  /* 3Blue1Brown / Manim-Inspired Visual Proof Blackboard Stage (Zero Purple) */
+  --cinema-bg: #0B1020;
+  --cinema-surface: #131B30;
+  --cinema-border: rgba(241, 245, 249, 0.14);
+  --cinema-ink: #F1F5F9;
+  --cinema-muted: #94A3B8;
+  --cinema-cyan: #58C4DD;
+  --cinema-gold: #F4D03F;
+  --cinema-coral: #FC6255;
+  --cinema-mint: #83C167;
+
   /* Semantic Status Palette (Matte Editorial — Never Color-Only) */
   --semantic-emerald: #047857;
   --semantic-emerald-hover: #065F46;

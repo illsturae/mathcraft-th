@@ -527,6 +527,17 @@
   gap: var(--space-2);
 }
 
+.mark-scheme-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+  border: 1px dashed var(--border-subtle);
+}
+
 .mark-scheme-step {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -536,6 +547,43 @@
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
+}
+
+.mark-scheme-step__badges {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.mark-code-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.4;
+  border: 1px solid transparent;
+}
+
+.mark-code-tag--method {
+  background-color: var(--accent-cobalt-soft);
+  border-color: var(--accent-cobalt-border);
+  color: var(--accent-cobalt);
+}
+
+.mark-code-tag--independent {
+  background-color: var(--semantic-amber-bg);
+  border-color: var(--semantic-amber-border);
+  color: var(--semantic-amber-dark);
+}
+
+.mark-code-tag--accuracy {
+  background-color: var(--semantic-emerald-bg);
+  border-color: var(--semantic-emerald-border);
+  color: var(--semantic-emerald);
 }
 
 /* Procedural Drill Panel */

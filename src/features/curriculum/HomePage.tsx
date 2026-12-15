@@ -95,11 +95,11 @@ export function HomePage() {
             <ul className="flagship-hero__proofs" aria-label="จุดเด่นสำคัญของ MathCraft TH">
               <li>
                 <CheckCircle2 size={15} aria-hidden="true" />
-                <span>แล็บกราฟ SVG โต้ตอบครบ 6 บท + ภารกิจโต้ตอบในทุกชีทสรุป</span>
+                <span>เรียนแบบโต้ตอบทีละขั้นสไตล์ Brilliant + แอนิเมชันพิสูจน์สูตร 60fps แบบ 3Blue1Brown ครบ 6 บท</span>
               </li>
               <li>
                 <PenTool size={15} aria-hidden="true" />
-                <span>กระดาษทดดิจิทัลรองรับ iPad / Apple Pencil + เฉลยวิธีตรง &amp; วิธีลัด 30 วิ</span>
+                <span>เฉลยรหัสเกณฑ์คะแนน SaveMyExams [M1]/[A1] · วิธีลัด 30 วิ · กระดาษทด iPad / Apple Pencil</span>
               </li>
               <li>
                 <Timer size={15} aria-hidden="true" />
@@ -108,9 +108,13 @@ export function HomePage() {
             </ul>
 
             <div className="flagship-hero__actions">
-              <Link to={ROUTES.NOTES} className="btn btn--primary btn--md flagship-hero__cta-primary">
+              <Link
+                to={`${buildNotePath('sets', 'sets-operations')}?mode=interactive`}
+                className="btn btn--primary btn--md flagship-hero__cta-primary"
+                data-testid="home-start-brilliant-cta"
+              >
                 <BookOpen size={17} strokeWidth={2} aria-hidden="true" />
-                <span>เริ่มเรียนแบบโต้ตอบ</span>
+                <span>เริ่มเรียนแบบ Brilliant</span>
               </Link>
               <Link to={ROUTES.PRACTICE} className="btn btn--md flagship-hero__cta-secondary">
                 <ClipboardList size={17} strokeWidth={2} aria-hidden="true" />
@@ -118,7 +122,7 @@ export function HomePage() {
               </Link>
               <Link to={ROUTES.LABS} className="btn btn--md flagship-hero__cta-ghost">
                 <FlaskConical size={17} strokeWidth={2} aria-hidden="true" />
-                <span>6 แล็บโต้ตอบ</span>
+                <span>3b1b &amp; 6 แล็บโต้ตอบ</span>
               </Link>
             </div>
           </div>
@@ -155,7 +159,7 @@ export function HomePage() {
       <section className="editorial-section" aria-labelledby="home-loop-heading">
         <div className="editorial-section__header">
           <h2 id="home-loop-heading" className="editorial-section__title">
-            วงจรการฝึกฝนแบบ SaveMyExams × Brilliant สำหรับข้อสอบไทย
+            วงจรการฝึกฝนแบบ SaveMyExams × Brilliant × 3Blue1Brown สำหรับข้อสอบไทย
           </h2>
           <Link to={ROUTES.FORMULAS} className="btn btn--ghost btn--sm">
             <Sigma size={15} strokeWidth={2} aria-hidden="true" />
@@ -165,13 +169,13 @@ export function HomePage() {
 
         <div className="editorial-grid--2">
           <Link
-            to={ROUTES.NOTES}
+            to={`${buildNotePath('sets', 'sets-operations')}?mode=interactive`}
             className="card card--surface card--pad-md card--interactive study-step-card"
           >
             <span className="study-step-card__num tabular-nums">1</span>
-            <h3 className="study-step-card__title">เรียนสรุปเนื้อหาแบบโต้ตอบทีละขั้น</h3>
+            <h3 className="study-step-card__title">เรียนสรุปแบบ Brilliant Interactive หรือ SaveMyExams</h3>
             <p className="study-step-card__desc">
-              ชีทสรุปครบ {visibleNotes.length} บทย่อย พร้อมภารกิจทดลองก่อนจำสูตร ตัวอย่างทีละขั้น และเช็กความเข้าใจทันที
+              สลับได้ทั้งโหมดเรียนทีละขั้นพร้อม XP แบบ Brilliant และโหมดชีทสรุปครบ {visibleNotes.length} บทย่อยพร้อมตัวอย่างและเช็กความเข้าใจ
             </p>
           </Link>
 
@@ -180,9 +184,9 @@ export function HomePage() {
             className="card card--surface card--pad-md card--interactive study-step-card"
           >
             <span className="study-step-card__num tabular-nums">2</span>
-            <h3 className="study-step-card__title">ทดลองในห้องแล็บ SVG โต้ตอบ</h3>
+            <h3 className="study-step-card__title">ดูพิสูจน์สูตร 3Blue1Brown &amp; ทดลองใน 6 แล็บ SVG</h3>
             <p className="study-step-card__desc">
-              ปรับพารามิเตอร์ ลากจุดยอด วงกลมหนึ่งหน่วย เวนน์ ภาคตัดกรวย โค้งปกติ และรีมันน์แบบสดๆ
+              เล่นแอนิเมชันพิสูจน์ที่มาของสูตร 60fps แล้วลงมือลากจุดยอด วงกลมหนึ่งหน่วย เวนน์ ภาคตัดกรวย โค้งปกติ และรีมันน์แบบสดๆ
             </p>
           </Link>
 
@@ -191,7 +195,7 @@ export function HomePage() {
             className="card card--surface card--pad-md card--interactive study-step-card"
           >
             <span className="study-step-card__num tabular-nums">3</span>
-            <h3 className="study-step-card__title">ฝึกโจทย์พร้อมกระดาษทด &amp; วิธีลัดห้องสอบ</h3>
+            <h3 className="study-step-card__title">ฝึกโจทย์เกณฑ์ SaveMyExams [M1]/[A1] &amp; วิธีลัด 30 วิ</h3>
             <p className="study-step-card__desc">
               คลังโจทย์ ก/ข/ค และตาราง OMR 0000.00 พร้อมกระดาษทด iPad จับเวลา 3 นาที/ข้อ และวิเคราะห์กับดักช้อยส์หลอก
             </p>

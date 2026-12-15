@@ -43,14 +43,15 @@ describe('Flagship Paid Features Integration', () => {
     await user.click(screen.getByTestId('practice-scratchpad-toggle'));
     expect(screen.getByTestId('practice-scratchpad')).toBeInTheDocument();
 
-    // Open Mark Scheme and switch to 30-sec Exam Hack tab
+    // Open Mark Scheme, verify SaveMyExams [M1]/[A1] codes, and switch to 30-sec Exam Hack tab
     await user.click(screen.getByTestId('practice-solution-toggle'));
     expect(screen.getByTestId('practice-mark-scheme')).toBeInTheDocument();
+    expect(screen.getByTestId('mark-scheme-code-0')).toHaveTextContent(/^\[[MBA]\d+\]$/);
     await user.click(screen.getByTestId('solution-tab-shortcut'));
     expect(screen.getByTestId('practice-exam-hack')).toBeInTheDocument();
   });
 
-  it('renders Brilliant-style GuidedMicroChallenge inside RevisionNotePage and unlocks on interaction', async () => {
+  it('renders 3Blue1Brown VisualProofCinema and Brilliant-style GuidedMicroChallenge on RevisionNotePage, and switches to Brilliant step-by-step mode', async () => {
     const user = userEvent.setup();
     render(
       <MemoryRouter initialEntries={['/notes/sets/sets-operations']}>
@@ -58,8 +59,36 @@ describe('Flagship Paid Features Integration', () => {
       </MemoryRouter>,
     );
 
+    // Reading mode (SaveMyExams View) includes 3b1b Visual Proof Cinema + Guided Discovery
+    expect(screen.getByTestId('visual-proof-cinema-sets')).toBeInTheDocument();
+    expect(screen.getByTestId('cinema-play-toggle')).toBeInTheDocument();
     expect(screen.getByTestId('note-guided-discovery')).toBeInTheDocument();
+
     await user.click(screen.getByRole('button', { name: 'นอกวง A และ B' }));
     expect(screen.getByText(/ปลดล็อกความเข้าใจเชิงภาพแล้ว!/)).toBeInTheDocument();
+
+    // Switch to Brilliant Interactive Step-by-Step Mode
+    await user.click(screen.getByTestId('note-mode-brilliant'));
+    expect(screen.getByTestId('brilliant-lesson-player')).toBeInTheDocument();
+    expect(screen.getByTestId('brilliant-next-stage-btn')).toBeInTheDocument();
+
+    // Advance stage cleanly
+    await user.click(screen.getByTestId('brilliant-next-stage-btn'));
+    expect(screen.getByTestId('brilliant-lesson-player')).toBeInTheDocument();
+  });
+
+  it('renders 3Blue1Brown 6-chapter Cinema Showcase on /labs gallery and switches chapters cleanly', async () => {
+    const user = userEvent.setup();
+    render(
+      <MemoryRouter initialEntries={[ROUTES.LABS]}>
+        <AppRoutes />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByTestId('labs-cinema-showcase')).toBeInTheDocument();
+    expect(screen.getByTestId('visual-proof-cinema-calculus')).toBeInTheDocument();
+
+    await user.click(screen.getByTestId('labs-cinema-tab-trig'));
+    expect(screen.getByTestId('visual-proof-cinema-trig')).toBeInTheDocument();
   });
 });

@@ -1,15 +1,25 @@
 import { useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, FlaskConical, PenTool } from 'lucide-react';
-import type { LabId } from '../../types';
+import { ArrowLeft, ArrowRight, Film, FlaskConical, PenTool } from 'lucide-react';
+import type { LabId, TopicId } from '../../types';
 import { ROUTES, buildLabPath, buildPracticePath } from '../../app/routes';
 import { Badge } from '../../components/ui/Badge';
 import { Card } from '../../components/ui/Card';
 import { EmptyState } from '../../components/ui/EmptyState';
+import { VisualProofCinema } from '../notes/VisualProofCinema';
 import { LAB_CATALOG, getLabComponent, getLabDefinition, isLabId } from './InteractiveRegistry';
 import './interactives.css';
 
 type GalleryTrackFilter = 'all' | 'math1' | 'math2';
+
+const CINEMA_CHAPTER_OPTIONS: ReadonlyArray<{ topicId: TopicId; labelTh: string }> = [
+  { topicId: 'calculus', labelTh: 'แคลคูลัส (x² → 2x)' },
+  { topicId: 'functions-quadratic', labelTh: 'กำลังสองสมบูรณ์' },
+  { topicId: 'trig', labelTh: 'คลี่วงกลม sin θ' },
+  { topicId: 'sets', labelTh: 'เวนน์ & เดอมอร์แกน' },
+  { topicId: 'conics', labelTh: 'เชือกโฟกัสวงรี' },
+  { topicId: 'statistics', labelTh: 'โค้งปกติ 68-95-99.7%' },
+];
 
 /** Clean geometric mini-SVG preview thumbnails for Gallery cards (pure CSS tokens, zero glow). */
 function LabMiniPreview({ labId }: { labId: LabId }) {
@@ -117,6 +127,7 @@ export function InteractiveLabsPage() {
   const { labId } = useParams<{ labId?: string }>();
   const [searchParams] = useSearchParams();
   const [trackFilter, setTrackFilter] = useState<GalleryTrackFilter>('all');
+  const [cinemaTopic, setCinemaTopic] = useState<TopicId>('calculus');
 
   // 1. Focused Lab Detail Route (`/labs/:labId`)
   if (labId !== undefined) {
@@ -307,6 +318,42 @@ export function InteractiveLabsPage() {
             </div>
           </Card>
         ))}
+      </section>
+
+      <section
+        className="labs-cinema-showcase"
+        data-testid="labs-cinema-showcase"
+        aria-labelledby="labs-cinema-heading"
+      >
+        <div className="labs-cinema-showcase__header">
+          <span className="labs-cinema-showcase__eyebrow">
+            <Film size={15} aria-hidden="true" />
+            <span>3Blue1Brown Visual Proof Cinema · แอนิเมชันพิสูจน์ที่มาของสูตร 60fps</span>
+          </span>
+          <h2 id="labs-cinema-heading" className="labs-cinema-showcase__title">
+            โรงภาพยนตร์พิสูจน์สูตรเชิงภาพ (เลือกชมครบทั้ง 6 บท)
+          </h2>
+          <p className="labs-cinema-showcase__lead">
+            เห็นที่มาของสูตรคณิตศาสตร์ ม.ปลาย ด้วยตาก่อนลงมือปรับกราฟจริง — กดเล่น ลากแถบเวลา หรือกระโดดไปยังแต่ละฉากได้ทันที
+          </p>
+        </div>
+
+        <div className="labs-cinema-tabs" role="group" aria-label="เลือกบทสำหรับแอนิเมชันพิสูจน์สูตร">
+          {CINEMA_CHAPTER_OPTIONS.map((item) => (
+            <button
+              key={item.topicId}
+              type="button"
+              className="lab-preset-chip"
+              data-testid={`labs-cinema-tab-${item.topicId}`}
+              aria-pressed={cinemaTopic === item.topicId}
+              onClick={() => setCinemaTopic(item.topicId)}
+            >
+              {item.labelTh}
+            </button>
+          ))}
+        </div>
+
+        <VisualProofCinema topicId={cinemaTopic} headingLevel="h3" />
       </section>
     </div>
   );

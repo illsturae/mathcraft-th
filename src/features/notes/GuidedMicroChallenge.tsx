@@ -197,7 +197,7 @@ export function GuidedMicroChallenge({ topicId, onSolved }: GuidedMicroChallenge
               className="guided-discovery__prompt"
             />
             <label className="guided-discovery__slider">
-              <span>ค่า $a$: <strong className="tabular-nums">{quadA}</strong> ({quadA > 0 ? 'หงาย' : 'คว่ำ'})</span>
+              <span>ค่า a: <strong className="tabular-nums">{quadA}</strong> ({quadA > 0 ? 'หงาย' : 'คว่ำ'})</span>
               <input
                 type="range"
                 min={-2}
@@ -211,7 +211,7 @@ export function GuidedMicroChallenge({ topicId, onSolved }: GuidedMicroChallenge
               />
             </label>
             <label className="guided-discovery__slider">
-              <span>ค่า $k$: <strong className="tabular-nums">{quadK}</strong></span>
+              <span>ค่า k: <strong className="tabular-nums">{quadK}</strong></span>
               <input
                 type="range"
                 min={-3}
@@ -252,7 +252,7 @@ export function GuidedMicroChallenge({ topicId, onSolved }: GuidedMicroChallenge
               className="guided-discovery__prompt"
             />
             <label className="guided-discovery__slider">
-              <span>มุม $\theta$: <strong className="tabular-nums">{trigDeg}°</strong></span>
+              <span>มุม θ: <strong className="tabular-nums">{trigDeg}°</strong></span>
               <input
                 type="range"
                 min={0}
@@ -298,7 +298,7 @@ export function GuidedMicroChallenge({ topicId, onSolved }: GuidedMicroChallenge
               className="guided-discovery__prompt"
             />
             <label className="guided-discovery__slider">
-              <span>ครึ่งแกนโท $b$: <strong className="tabular-nums">{conicB}</strong></span>
+              <span>ครึ่งแกนโท b: <strong className="tabular-nums">{conicB}</strong></span>
               <input
                 type="range"
                 min={1}
@@ -346,7 +346,7 @@ export function GuidedMicroChallenge({ topicId, onSolved }: GuidedMicroChallenge
               className="guided-discovery__prompt"
             />
             <label className="guided-discovery__slider">
-              <span>ค่ามาตรฐาน $Z$: <strong className="tabular-nums">{statZ.toFixed(1)}</strong></span>
+              <span>ค่ามาตรฐาน Z: <strong className="tabular-nums">{statZ.toFixed(1)}</strong></span>
               <input
                 type="range"
                 min={-2.5}
@@ -402,7 +402,7 @@ export function GuidedMicroChallenge({ topicId, onSolved }: GuidedMicroChallenge
             className="guided-discovery__prompt"
           />
           <label className="guided-discovery__slider">
-            <span>จุดสัมผัส $x_0$: <strong className="tabular-nums">{calcX0.toFixed(1)}</strong></span>
+            <span>จุดสัมผัส x₀: <strong className="tabular-nums">{calcX0.toFixed(1)}</strong></span>
             <input
               type="range"
               min={0}
