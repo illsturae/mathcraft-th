@@ -421,49 +421,58 @@ export function QuadraticLab({ initialPresetId, compact = false }: InteractiveLa
 
         {/* Draggable Vertex Handle (only when a !== 0) */}
         {analysis.vertex ? (
-          <g
-            className="lab-svg-handle"
-            data-testid="lab-quadratic-vertex-handle"
-            tabIndex={0}
-            role="slider"
-            aria-label="ลากจุดยอดพาราโบลา"
-            aria-valuemin={-6}
-            aria-valuemax={6}
-            aria-valuenow={clampRange(analysis.vertex.h, -6, 6)}
-            aria-valuetext={`จุดยอด (${fmtNum(analysis.vertex.h, 2)}, ${fmtNum(analysis.vertex.k, 2)})`}
-            onKeyDown={handleVertexKeyDown}
-            {...vertexDrag}
-          >
-            <circle
-              className="lab-svg-handle__hit"
-              cx={plot.toSvgX(clampRange(analysis.vertex.h, X_MIN, X_MAX))}
-              cy={plot.toSvgY(clampRange(analysis.vertex.k, Y_MIN, Y_MAX))}
-              r={24}
-            />
-            <circle
-              className="lab-svg-handle__focus"
-              cx={plot.toSvgX(clampRange(analysis.vertex.h, X_MIN, X_MAX))}
-              cy={plot.toSvgY(clampRange(analysis.vertex.k, Y_MIN, Y_MAX))}
-              r={13}
-            />
-            <circle
-              className="lab-svg-handle__dot"
-              cx={plot.toSvgX(clampRange(analysis.vertex.h, X_MIN, X_MAX))}
-              cy={plot.toSvgY(clampRange(analysis.vertex.k, Y_MIN, Y_MAX))}
-              r={7.5}
-            />
+          <>
+            <g
+              className="lab-svg-handle"
+              data-testid="lab-quadratic-vertex-handle"
+              tabIndex={0}
+              role="slider"
+              aria-label="ลากจุดยอดพาราโบลา"
+              aria-valuemin={-6}
+              aria-valuemax={6}
+              aria-valuenow={clampRange(analysis.vertex.h, -6, 6)}
+              aria-valuetext={`จุดยอด (${fmtNum(analysis.vertex.h, 2)}, ${fmtNum(analysis.vertex.k, 2)})`}
+              onKeyDown={handleVertexKeyDown}
+              {...vertexDrag}
+            >
+              <circle
+                className="lab-svg-handle__hit"
+                cx={plot.toSvgX(clampRange(analysis.vertex.h, X_MIN, X_MAX))}
+                cy={plot.toSvgY(clampRange(analysis.vertex.k, Y_MIN, Y_MAX))}
+                r={24}
+              />
+              <circle
+                className="lab-svg-handle__focus"
+                cx={plot.toSvgX(clampRange(analysis.vertex.h, X_MIN, X_MAX))}
+                cy={plot.toSvgY(clampRange(analysis.vertex.k, Y_MIN, Y_MAX))}
+                r={13}
+              />
+              <circle
+                className="lab-svg-handle__dot"
+                cx={plot.toSvgX(clampRange(analysis.vertex.h, X_MIN, X_MAX))}
+                cy={plot.toSvgY(clampRange(analysis.vertex.k, Y_MIN, Y_MAX))}
+                r={7.5}
+              />
+            </g>
             <text
               className="lab-svg-point-label"
-              x={plot.toSvgX(clampRange(analysis.vertex.h, X_MIN + 1.5, X_MAX - 1.5))}
+              x={
+                plot.toSvgX(clampRange(analysis.vertex.h, X_MIN + 1.5, X_MAX - 1.5)) +
+                (analysis.vertex.h > 4 ? -12 : 12)
+              }
               y={
                 plot.toSvgY(clampRange(analysis.vertex.k, Y_MIN + 1, Y_MAX - 1)) +
-                (state.a > 0 ? 22 : -14)
+                (state.a > 0 ? 18 : -10)
               }
-              textAnchor="middle"
+              textAnchor={analysis.vertex.h > 4 ? 'end' : 'start'}
+              paintOrder="stroke"
+              stroke="var(--bg-surface)"
+              strokeWidth="4"
+              style={{ pointerEvents: 'none' }}
             >
               V({fmtNum(analysis.vertex.h, 2)}, {fmtNum(analysis.vertex.k, 2)})
             </text>
-          </g>
+          </>
         ) : null}
       </svg>
 

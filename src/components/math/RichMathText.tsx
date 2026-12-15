@@ -159,22 +159,67 @@ export interface RichMathTextProps {
   'data-testid'?: string;
 }
 
-function renderFormattedText(value: string) {
-  if (!value.includes('**')) {
-    return value;
+function renderTokenList(tokens: RichMathToken[], keyPrefix: string) {
+  return tokens.map((token, index) => {
+    if (token.type === 'text') {
+      return <Fragment key={`${keyPrefix}-${index}`}>{token.value}</Fragment>;
+    }
+    if (token.type === 'display') {
+      return <MathFormula key={`${keyPrefix}-${index}`} latex={token.value} displayMode />;
+    }
+    return <MathFormula key={`${keyPrefix}-${index}`} latex={token.value} />;
+  });
+}
+
+function hasEvenUnescapedDollars(segment: string): boolean {
+  let count = 0;
+  for (let i = 0; i < segment.length; i += 1) {
+    if (segment[i] === '$' && !isEscaped(segment, i)) {
+      count += 1;
+    }
   }
-  const parts = value.split(/\*\*([^*]+)\*\*/g);
-  if (parts.length === 1) {
-    return value;
+  return count % 2 === 0;
+}
+
+interface BoldSegment {
+  bold: boolean;
+  value: string;
+}
+
+function splitBalancedBold(input: string): BoldSegment[] {
+  if (!input.includes('**')) {
+    return [{ bold: false, value: input }];
   }
-  return parts.map((part, idx) =>
-    idx % 2 === 1 ? <strong key={idx}>{part}</strong> : <Fragment key={idx}>{part}</Fragment>,
-  );
+
+  const segments: BoldSegment[] = [];
+  const regex = /\*\*((?:(?!\*\*).)+)\*\*/gs;
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+
+  while ((match = regex.exec(input)) !== null) {
+    const inner = match[1];
+    // Only treat `**...**` as bold when `$` delimiters inside are balanced (never split mid-math)
+    if (!hasEvenUnescapedDollars(inner)) {
+      continue;
+    }
+    if (match.index > lastIndex) {
+      segments.push({ bold: false, value: input.slice(lastIndex, match.index) });
+    }
+    segments.push({ bold: true, value: inner });
+    lastIndex = match.index + match[0].length;
+  }
+
+  if (lastIndex < input.length) {
+    segments.push({ bold: false, value: input.slice(lastIndex) });
+  }
+
+  return segments.length > 0 ? segments : [{ bold: false, value: input }];
 }
 
 /**
- * Renders mixed Thai prose and KaTeX formulas safely.
- * Plain text segments are ALWAYS rendered as React text/strong nodes (auto-escaped, zero `dangerouslySetInnerHTML`).
+ * Renders mixed Thai prose, **bold** emphasis (including bold spans wrapping inline KaTeX),
+ * and KaTeX formulas safely. Plain text segments are ALWAYS rendered as React text/strong nodes
+ * (auto-escaped, zero `dangerouslySetInnerHTML`).
  */
 export function RichMathText({
   text,
@@ -182,19 +227,23 @@ export function RichMathText({
   className,
   'data-testid': testId,
 }: RichMathTextProps) {
-  const tokens = useMemo(() => tokenizeRichMath(text), [text]);
+  const renderedSegments = useMemo(() => {
+    const boldSegments = splitBalancedBold(text);
+    return boldSegments.map((seg) => ({
+      bold: seg.bold,
+      tokens: tokenizeRichMath(seg.value),
+    }));
+  }, [text]);
 
   return (
     <Tag className={className} data-testid={testId}>
-      {tokens.map((token, index) => {
-        if (token.type === 'text') {
-          return <Fragment key={index}>{renderFormattedText(token.value)}</Fragment>;
-        }
-        if (token.type === 'display') {
-          return <MathFormula key={index} latex={token.value} displayMode />;
-        }
-        return <MathFormula key={index} latex={token.value} />;
-      })}
+      {renderedSegments.map((seg, segIdx) =>
+        seg.bold ? (
+          <strong key={`b-${segIdx}`}>{renderTokenList(seg.tokens, `b-${segIdx}`)}</strong>
+        ) : (
+          <Fragment key={`t-${segIdx}`}>{renderTokenList(seg.tokens, `t-${segIdx}`)}</Fragment>
+        ),
+      )}
     </Tag>
   );
 }

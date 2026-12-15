@@ -68,9 +68,15 @@ export function MistakeNotebookPage() {
           </button>
         </div>
 
-        <Link to={ROUTES.TARGET_TEST} className="btn btn--secondary btn--sm">
-          สร้างชุดฝึกเฉพาะจุดจากจุดอ่อน
-        </Link>
+        {unresolved.length > 0 ? (
+          <Link to={ROUTES.TARGET_TEST} className="btn btn--secondary btn--sm">
+            สร้างชุดฝึกเฉพาะจุดจากจุดอ่อน ({unresolved.length} ข้อ)
+          </Link>
+        ) : (
+          <Link to={ROUTES.PRACTICE} className="btn btn--secondary btn--sm">
+            ไปฝึกโจทย์เพื่อหาจุดอ่อน
+          </Link>
+        )}
       </div>
 
       {activeRetryQuestion ? (

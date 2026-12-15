@@ -296,6 +296,27 @@ const LAB_LABELS_TH: Record<LabId, string> = {
   'lab-calculus': 'แล็บอนุพันธ์และอินทิกรัลจำกัดเขต',
 };
 
+const SUBTOPIC_LABELS_TH: Record<string, string> = {
+  'sets-operations': 'สับเซต พาวเวอร์เซต และการดำเนินการของเซต',
+  'sets-venn-demorgan': 'แผนภาพเวนน์ กฎเดอมอร์แกน และผลต่างสมมาตร',
+  'sets-cardinality-problems': 'หลักการรวมเข้า-ตัดออก และโจทย์จำนวนสมาชิก',
+  'quadratic-vertex-form': 'รูปมาตรฐาน รูปจุดยอด และกำลังสองสมบูรณ์',
+  'quadratic-discriminant-roots': 'ดิสคริมิแนนต์ รากของสมการ และเวียต',
+  'quadratic-domain-range-apps': 'โดเมน เรนจ์ และโจทย์ค่าสูงสุด-ต่ำสุด',
+  'unit-circle-trig': 'วงกลมหนึ่งหน่วย มุมเรเดียน และกฎ ASTC',
+  'trig-identities-equations': 'เอกลักษณ์ผลบวก-ผลต่าง มุมสองเท่า และสมการตรีโกณ',
+  'trig-graphs-sine-cosine-laws': 'กราฟคลื่นตรีโกณ และกฎของไซน์-โคไซน์',
+  'analytic-line-circle': 'เรขาคณิตวิเคราะห์ ระยะห่างจุด-เส้นตรง และวงกลม',
+  'ellipse-hyperbola': 'วงรี (Ellipse) และไฮเพอร์โบลา (Hyperbola)',
+  'conic-parabola-focal': 'พาราโบลา (4c) โฟกัส และไดเรกตริกซ์',
+  'stats-central-spread': 'ค่ากลางและการกระจาย (σ เทียบ s)',
+  'stats-quartiles-boxplot-outliers': 'ควอร์ไทล์ แผนภาพกล่อง และค่านอกเกณฑ์ (1.5·IQR)',
+  'normal-distribution-z': 'ค่ามาตรฐาน Z และการแจกแจงปกติมาตรฐาน',
+  'calculus-limits-continuity': 'ลิมิต รูปแบบไม่กำหนด 0/0 และความต่อเนื่อง',
+  'derivatives-tangent': 'อนุพันธ์ เส้นสัมผัส ความชัน และค่าสุดขีดสัมพัทธ์',
+  'definite-integrals-area': 'ปริพันธ์จำกัดเขต ทฤษฎีบทหลักมูล และพื้นที่ปิดล้อม',
+};
+
 function decodeSegment(segment: string): string {
   try {
     return decodeURIComponent(segment);
@@ -333,15 +354,18 @@ export function getRouteMeta(pathname: string): RouteMeta {
     const topicLabel = Object.prototype.hasOwnProperty.call(TOPIC_LABELS_TH, rawTopic)
       ? TOPIC_LABELS_TH[rawTopic as TopicId]
       : rawTopic;
+    const subtopicLabel = Object.prototype.hasOwnProperty.call(SUBTOPIC_LABELS_TH, rawSubtopic)
+      ? SUBTOPIC_LABELS_TH[rawSubtopic]
+      : rawSubtopic;
 
     return {
-      titleTh: `${topicLabel} — ${rawSubtopic}`,
-      documentTitle: `${topicLabel} (${rawSubtopic}) | สรุปเนื้อหา | ${APP_BRAND_TITLE}`,
+      titleTh: `${topicLabel} — ${subtopicLabel}`,
+      documentTitle: `${subtopicLabel} | ${topicLabel} | ${APP_BRAND_TITLE}`,
       breadcrumbs: [
         { labelTh: 'หน้าหลัก', to: ROUTES.HOME },
         { labelTh: 'สรุปเนื้อหา', to: ROUTES.NOTES },
         { labelTh: topicLabel },
-        { labelTh: rawSubtopic },
+        { labelTh: subtopicLabel },
       ],
     };
   }

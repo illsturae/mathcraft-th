@@ -243,7 +243,7 @@ export const CONICS_NOTES: readonly SubtopicNote[] = [
         subtopicId: 'ellipse-hyperbola',
         examTrack: 'math1',
         titleTh: 'วงรีและไฮเพอร์โบลา: ความสัมพันธ์ $a,b,c$ และเส้นกำกับ (Asymptotes)',
-        latex: '\\text{วงรี: } c^2 = a^2 - b^2,\\; PF_1+PF_2=2a \\qquad \\text{ไฮเพอร์โบลา: } c^2 = a^2 + b^2,\\; y-k = \\pm\\frac{b}{a}(x-h)',
+        latex: '\\begin{gathered} \\text{วงรี: } c^2 = a^2 - b^2,\\; PF_1+PF_2=2a \\\\[4pt] \\text{ไฮเพอร์โบลา: } c^2 = a^2 + b^2 \\\\[4pt] \\text{เส้นกำกับ: } y-k = \\pm\\frac{b}{a}(x-h) \\end{gathered}',
         variablesTh: [
           '$2a$ คือความยาวแกนเอก (วงรี) หรือแกนตามขวาง (ไฮเพอร์โบลา)',
           '$2c$ คือระยะห่างระหว่างจุดโฟกัส $F_1$ และ $F_2$',

@@ -5,9 +5,15 @@
 
 .mock-presets-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
   margin-bottom: var(--space-6);
+}
+
+@media (min-width: 640px) {
+  .mock-presets-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .mock-preset-card {
@@ -183,9 +189,43 @@
 .mock-nav-legend {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
-  font-size: 0.72rem;
+  gap: 8px 6px;
+  font-size: 0.75rem;
   color: var(--ink-secondary);
+}
+
+.mock-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mock-legend-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1.5px solid var(--border-strong);
+  flex-shrink: 0;
+}
+
+.mock-legend-swatch--current {
+  background-color: var(--accent-cobalt);
+  border-color: var(--accent-cobalt);
+}
+
+.mock-legend-swatch--answered {
+  background-color: var(--semantic-emerald-bg);
+  border-color: var(--semantic-emerald);
+}
+
+.mock-legend-swatch--flagged {
+  background-color: var(--semantic-amber-bg);
+  border-color: var(--semantic-amber);
+}
+
+.mock-legend-swatch--unanswered {
+  background-color: var(--bg-page);
+  border-color: var(--border-strong);
 }
 
 /* Pause Overlay */

@@ -158,44 +158,41 @@ export function InteractiveLabsPage() {
     const presetParam = searchParams.get('preset') ?? undefined;
 
     return (
-      <div className="labs-page" data-testid="lab-detail-page">
-        <div className="labs-detail-nav">
-          <Link to={ROUTES.LABS} className="labs-back-link" data-testid="lab-back-to-gallery">
-            <ArrowLeft size={16} strokeWidth={2} aria-hidden="true" />
-            <span>กลับไปห้องทดลองทั้งหมด</span>
-          </Link>
-
-          <Link
-            to={buildPracticePath({ topic: definition.topicId })}
-            className="btn btn--secondary btn--md"
-          >
-            <PenTool size={16} strokeWidth={2} aria-hidden="true" />
-            <span>ฝึกทำโจทย์บทนี้</span>
-          </Link>
-        </div>
-
-        <header className="page-header">
-          <span className="page-eyebrow">
-            ห้องทดลองโต้ตอบ · {definition.gradeLevel} ·{' '}
-            {definition.examTrack === 'both' ? 'A-Level คณิต 1 & 2' : 'A-Level คณิต 1'}
-          </span>
-          <h1 data-testid="page-heading">{definition.titleTh}</h1>
-          <p className="page-lead">{definition.shortDescriptionTh}</p>
-        </header>
-
-        <nav className="labs-switcher" aria-label="สลับห้องทดลองอื่น">
-          {LAB_CATALOG.map((item) => (
-            <Link
-              key={item.id}
-              to={buildLabPath(item.id)}
-              className="labs-switcher__link"
-              data-testid={`lab-switcher-${item.id}`}
-              aria-current={item.id === definition.id ? 'page' : undefined}
-            >
-              {item.titleTh.replace(/^ห้องทดลอง/, '')}
+      <div className="labs-page labs-page--detail" data-testid="lab-detail-page">
+        <div className="labs-detail-top">
+          <div className="labs-detail-nav">
+            <Link to={ROUTES.LABS} className="labs-back-link" data-testid="lab-back-to-gallery">
+              <ArrowLeft size={16} strokeWidth={2} aria-hidden="true" />
+              <span>ห้องทดลองทั้งหมด</span>
             </Link>
-          ))}
-        </nav>
+
+            <h1 data-testid="page-heading" className="labs-detail-title">
+              {definition.titleTh}
+            </h1>
+
+            <Link
+              to={buildPracticePath({ topic: definition.topicId })}
+              className="btn btn--secondary btn--sm"
+            >
+              <PenTool size={15} strokeWidth={2} aria-hidden="true" />
+              <span>ฝึกทำโจทย์บทนี้</span>
+            </Link>
+          </div>
+
+          <nav className="labs-switcher" aria-label="สลับห้องทดลองอื่น">
+            {LAB_CATALOG.map((item) => (
+              <Link
+                key={item.id}
+                to={buildLabPath(item.id)}
+                className="labs-switcher__link"
+                data-testid={`lab-switcher-${item.id}`}
+                aria-current={item.id === definition.id ? 'page' : undefined}
+              >
+                {item.titleTh.replace(/^ห้องทดลอง/, '')}
+              </Link>
+            ))}
+          </nav>
+        </div>
 
         <LabComponent
           key={`${definition.id}:${presetParam ?? ''}`}
@@ -310,7 +307,7 @@ export function InteractiveLabsPage() {
               {lab.presets[0] ? (
                 <Link
                   to={buildLabPath(lab.id, lab.presets[0].id)}
-                  className="btn btn--ghost btn--md"
+                  className="btn btn--secondary btn--sm"
                 >
                   ตัวอย่าง: {lab.presets[0].labelTh}
                 </Link>

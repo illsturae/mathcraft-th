@@ -409,7 +409,7 @@ export const FUNCTIONS_QUADRATIC_NOTES: readonly SubtopicNote[] = [
         subtopicId: 'quadratic-domain-range-apps',
         examTrack: 'both',
         titleTh: 'จุดยอดจากรูปแยกตัวประกอบ',
-        latex: 'f(x) = a(x - r_1)(x - r_2) \\implies h = \\frac{r_1 + r_2}{2},\\quad k = f(h)',
+        latex: '\\begin{gathered} f(x) = a(x - r_1)(x - r_2) \\\\[4pt] h = \\frac{r_1 + r_2}{2},\\quad k = f(h) \\end{gathered}',
         variablesTh: [
           '$r_1, r_2$ คือรากของสมการ $f(x) = 0$',
           'เหมาะอย่างยิ่งกับโจทย์ประยุกต์รายได้และพื้นที่ที่อยู่ในรูปผลคูณอยู่แล้ว',

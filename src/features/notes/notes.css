@@ -892,8 +892,14 @@
 
 .visual-cinema__scenes {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
+}
+
+@media (min-width: 960px) {
+  .visual-cinema__scenes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 .visual-cinema__scene-btn {
@@ -921,21 +927,35 @@
   background-color: rgba(244, 208, 63, 0.08);
 }
 
+/* Compact header in Brilliant Interactive Mode */
+.page-header--compact-brilliant {
+  margin-bottom: var(--space-3);
+  padding-bottom: var(--space-3);
+}
+
+.page-header--compact-brilliant h1 {
+  font-size: var(--text-xl);
+}
+
+.page-header--compact-brilliant .note-mode-switch {
+  margin-top: var(--space-3);
+}
+
 /* ==========================================================================
    Brilliant.org-Style Step-by-Step Interactive Course Player
    ========================================================================== */
 .brilliant-player {
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
-  max-width: 860px;
+  gap: var(--space-4);
+  max-width: 880px;
 }
 
 .brilliant-player__topbar {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  padding: var(--space-4);
+  padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-lg);
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
@@ -950,7 +970,7 @@
 
 .brilliant-segment {
   flex: 1;
-  height: 10px;
+  height: 9px;
   border-radius: var(--radius-pill);
   border: none;
   background-color: var(--bg-surface-alt);
@@ -966,7 +986,7 @@
 
 .brilliant-segment.is-current {
   background-color: var(--accent-cobalt);
-  transform: scaleY(1.2);
+  transform: scaleY(1.22);
 }
 
 .brilliant-player__meta {
@@ -997,22 +1017,222 @@
 }
 
 .brilliant-stage-card {
-  padding: var(--space-6);
+  padding: var(--space-5);
   border-radius: var(--radius-lg);
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   box-shadow: var(--shadow-sm);
 }
 
-.brilliant-card__intro {
+.brilliant-stage-body {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-4);
+}
+
+.brilliant-stage-tag-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
 }
 
 .brilliant-card__heading {
   margin: 0;
   font-size: var(--text-xl);
+  color: var(--ink-primary);
+}
+
+/* Visual Intuition Micro-Quiz inside Stage 1 */
+.brilliant-intuition-box {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.brilliant-intuition-box__eyebrow {
+  margin: 0;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--accent-cobalt);
+}
+
+.brilliant-intuition-box__q {
+  margin: 0;
+  font-family: var(--font-reading);
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.brilliant-intuition-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.brilliant-intuition-opt {
+  text-align: left;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  font-family: var(--font-reading);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-standard),
+    background-color var(--dur-fast) var(--ease-standard);
+}
+
+.brilliant-intuition-opt:hover {
+  border-color: var(--accent-cobalt);
+  background-color: var(--accent-cobalt-soft);
+}
+
+.brilliant-intuition-opt.is-correct {
+  border-color: var(--semantic-emerald);
+  background-color: var(--semantic-emerald-bg);
+  font-weight: 600;
+}
+
+.brilliant-intuition-opt.is-wrong {
+  border-color: var(--semantic-crimson);
+  background-color: var(--semantic-crimson-bg);
+}
+
+.brilliant-intuition-feedback {
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+}
+
+.brilliant-intuition-feedback.is-correct {
+  background-color: var(--semantic-emerald-bg);
+  border: 1px solid var(--semantic-emerald-border);
+  color: var(--semantic-emerald);
+  font-weight: 600;
+}
+
+.brilliant-intuition-feedback.is-wrong {
+  background-color: var(--semantic-amber-bg);
+  border: 1px solid var(--semantic-amber-border);
+  color: var(--ink-primary);
+}
+
+/* Active Recall Formula Drill & Concept Switcher (Stage 3) */
+.brilliant-recall-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.brilliant-recall-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+}
+
+.brilliant-recall-hint {
+  font-size: var(--text-xs);
+  color: var(--ink-secondary);
+}
+
+.brilliant-recall-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.brilliant-recall-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-3);
+}
+
+.brilliant-recall-prompt {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1.5px dashed var(--accent-cobalt-border);
+  background-color: var(--accent-cobalt-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.brilliant-recall-prompt__badge {
+  align-self: flex-start;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--accent-cobalt);
+}
+
+.brilliant-recall-prompt__title {
+  margin: 0;
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.brilliant-recall-prompt__sub {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--ink-secondary);
+}
+
+.brilliant-concept-drawer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.brilliant-concept-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.brilliant-concept-tab {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-page);
+  color: var(--ink-secondary);
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.brilliant-concept-tab.is-active {
+  background-color: var(--accent-cobalt-soft);
+  border-color: var(--accent-cobalt);
+  color: var(--accent-cobalt);
+}
+
+.brilliant-concept-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.brilliant-concept-panel__title {
+  margin: 0;
+  font-size: var(--text-lg);
   color: var(--ink-primary);
 }
 
@@ -1022,7 +1242,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  padding: var(--space-4);
+  padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-lg);
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
@@ -1060,6 +1280,16 @@
   margin: 0;
   font-size: var(--text-2xl);
   color: var(--ink-primary);
+}
+
+.brilliant-complete__xp-summary {
+  margin: 0;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background-color: var(--semantic-amber-bg);
+  border: 1px solid var(--semantic-amber-border);
+  color: var(--semantic-amber-dark);
+  font-size: var(--text-sm);
 }
 
 .brilliant-complete__desc {

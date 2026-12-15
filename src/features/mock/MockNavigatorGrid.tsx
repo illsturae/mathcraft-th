@@ -72,10 +72,22 @@ export function MockNavigatorGrid({
       </div>
 
       <div className="mock-nav-legend" aria-hidden="true">
-        <span>■ น้ำเงิน: กำลังทำ</span>
-        <span>■ เขียว: ตอบแล้ว</span>
-        <span>■ เหลือง: ปักธง</span>
-        <span>□ ขาว: ยังไม่ตอบ</span>
+        <span className="mock-legend-item">
+          <span className="mock-legend-swatch mock-legend-swatch--current" />
+          <span>กำลังทำ</span>
+        </span>
+        <span className="mock-legend-item">
+          <span className="mock-legend-swatch mock-legend-swatch--answered" />
+          <span>ตอบแล้ว</span>
+        </span>
+        <span className="mock-legend-item">
+          <span className="mock-legend-swatch mock-legend-swatch--flagged" />
+          <span>ปักธง</span>
+        </span>
+        <span className="mock-legend-item">
+          <span className="mock-legend-swatch mock-legend-swatch--unanswered" />
+          <span>ยังไม่ตอบ</span>
+        </span>
       </div>
     </aside>
   );

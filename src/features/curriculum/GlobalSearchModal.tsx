@@ -4,6 +4,7 @@ import { Search } from 'lucide-react';
 import type { SearchResultKind } from '../../types';
 import { Badge } from '../../components/ui/Badge';
 import { Modal } from '../../components/ui/Modal';
+import { RichMathText } from '../../components/math/RichMathText';
 import { ALL_NOTES, SEARCH_CORPUS } from '../../data/curriculum';
 import { LAB_CATALOG } from '../interactives';
 import { buildLabPath, buildNotePath, ROUTES } from '../../app/routes';
@@ -128,12 +129,16 @@ export function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModalProps) {
                 onClick={() => handleSelect(item.route)}
               >
                 <div className="global-search__item-head">
-                  <span className="global-search__item-title">{item.titleTh}</span>
+                  <span className="global-search__item-title">
+                    <RichMathText text={item.titleTh} />
+                  </span>
                   <Badge variant={meta.variant} size="sm">
                     {meta.labelTh}
                   </Badge>
                 </div>
-                <span className="global-search__item-snippet">{item.snippetTh}</span>
+                <span className="global-search__item-snippet">
+                  <RichMathText text={item.snippetTh} />
+                </span>
               </button>
             );
           })
@@ -153,12 +158,16 @@ export function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModalProps) {
                 onClick={() => handleSelect(item.route)}
               >
                 <div className="global-search__item-head">
-                  <span className="global-search__item-title">{item.titleTh}</span>
+                  <span className="global-search__item-title">
+                    <RichMathText text={item.titleTh} />
+                  </span>
                   <Badge variant={meta.variant} size="sm">
                     {meta.labelTh}
                   </Badge>
                 </div>
-                <span className="global-search__item-snippet">{item.snippetTh}</span>
+                <span className="global-search__item-snippet">
+                  <RichMathText text={item.snippetTh} />
+                </span>
               </button>
             );
           })

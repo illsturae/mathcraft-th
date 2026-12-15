@@ -22,6 +22,22 @@ export interface FormulaCardProps {
  * Editorial formula sheet card rendering display KaTeX, variable legend, validity condition,
  * optional pin toggle (`formula-card-<id>-pin`), and optional interactive lab deep link.
  */
+function formatCardLatex(rawLatex: string): string {
+  if (/\\begin\{/.test(rawLatex)) {
+    return rawLatex;
+  }
+  if (/\\qquad/.test(rawLatex)) {
+    const parts = rawLatex
+      .split(/,?\s*\\qquad\s*/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    if (parts.length > 1) {
+      return `\\begin{gathered} ${parts.join(' \\\\[6pt] ')} \\end{gathered}`;
+    }
+  }
+  return rawLatex;
+}
+
 export function FormulaCard({
   formula,
   topicLabelTh,
@@ -35,6 +51,7 @@ export function FormulaCard({
   const titleId = useId();
   const hasLabLink = showLabLink && Boolean(formula.relatedLabId);
   const HeadingTag = headingLevel;
+  const displayLatex = formatCardLatex(formula.latex);
 
   return (
     <article
@@ -50,7 +67,7 @@ export function FormulaCard({
             </Badge>
           ) : null}
           <HeadingTag id={titleId} className="formula-card__title">
-            {formula.titleTh}
+            <RichMathText text={formula.titleTh} />
           </HeadingTag>
         </div>
 
@@ -62,8 +79,8 @@ export function FormulaCard({
             aria-pressed={isPinned}
             aria-label={
               isPinned
-                ? `เลิกปักหมุดสูตร ${formula.titleTh}`
-                : `ปักหมุดสูตร ${formula.titleTh}`
+                ? `เลิกปักหมุดสูตร ${formula.titleTh.replace(/\$/g, '')}`
+                : `ปักหมุดสูตร ${formula.titleTh.replace(/\$/g, '')}`
             }
             onClick={() => onTogglePin(formula.id)}
           >
@@ -74,7 +91,7 @@ export function FormulaCard({
       </header>
 
       <div className="formula-card__body">
-        <MathFormula latex={formula.latex} displayMode bare={false} />
+        <MathFormula latex={displayLatex} displayMode bare={false} />
 
         {descriptionTh ? (
           <RichMathText as="p" text={descriptionTh} className="formula-card__description" />

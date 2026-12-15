@@ -14,7 +14,7 @@ const SUPPLEMENTAL_FORMULAS: readonly FormulaCard[] = [
     subtopicId: 'sets-cardinality-problems',
     examTrack: 'both',
     titleTh: 'ขอบเขตค่าต่ำสุด-สูงสุดของ $n(A \\cap B)$',
-    latex: '\\max\\{0,\\; n(A) + n(B) - n(\\mathcal{U})\\} \\le n(A \\cap B) \\le \\min\\{n(A), n(B)\\}',
+    latex: '\\begin{gathered} \\max\\{0,\\; n(A)+n(B)-n(\\mathcal{U})\\} \\\\[4pt] \\le n(A \\cap B) \\le \\min\\{n(A), n(B)\\} \\end{gathered}',
     variablesTh: [
       '$n(\\mathcal{U})$ คือจำนวนสมาชิกในเอกภพสัมพัทธ์',
       'ใช้แก้โจทย์ถาม "อย่างน้อยที่สุด / มากที่สุดกี่คน"',
@@ -29,7 +29,7 @@ const SUPPLEMENTAL_FORMULAS: readonly FormulaCard[] = [
     subtopicId: 'quadratic-discriminant-roots',
     examTrack: 'both',
     titleTh: 'เงื่อนไขพหุนามกำลังสองเป็นบวกเสมอทุกจำนวนจริง $x$',
-    latex: 'ax^2 + bx + c > 0\\;(\\forall x \\in \\mathbb{R}) \\iff a > 0 \\text{ และ } b^2 - 4ac < 0',
+    latex: '\\begin{gathered} ax^2 + bx + c > 0\\;(\\forall x \\in \\mathbb{R}) \\\\[4pt] \\iff a > 0 \\text{ และ } b^2 - 4ac < 0 \\end{gathered}',
     variablesTh: [
       'กราฟหงายขึ้น ($a > 0$) และไม่ตัดแกน $x$ ($\\Delta < 0$)',
       'หาก $a$ เป็นตัวแปรพารามิเตอร์ ต้องตรวจสอบกรณี $a = 0$ แยกเสมอ',
@@ -58,7 +58,7 @@ const SUPPLEMENTAL_FORMULAS: readonly FormulaCard[] = [
     subtopicId: 'analytic-line-circle',
     examTrack: 'math1',
     titleTh: 'จุดศูนย์กลางและรัศมีวงกลมจากรูปทั่วไป',
-    latex: 'x^2 + y^2 + Dx + Ey + F = 0 \\implies (h, k) = \\left(-\\frac{D}{2}, -\\frac{E}{2}\\right),\\; r = \\frac{1}{2}\\sqrt{D^2+E^2-4F}',
+    latex: '\\begin{gathered} x^2 + y^2 + Dx + Ey + F = 0 \\\\[4pt] (h, k) = \\left(-\\frac{D}{2}, -\\frac{E}{2}\\right) \\\\[4pt] r = \\frac{1}{2}\\sqrt{D^2 + E^2 - 4F} \\end{gathered}',
     variablesTh: [
       'ใช้ได้เมื่อสัมประสิทธิ์หน้า $x^2$ และ $y^2$ เท่ากับ $1$ เท่านั้น',
     ],
@@ -97,6 +97,15 @@ const SUPPLEMENTAL_FORMULAS: readonly FormulaCard[] = [
   },
 ];
 
+const TOPIC_SORT_ORDER: Record<FormulaCard['topicId'], number> = {
+  sets: 1,
+  'functions-quadratic': 2,
+  trig: 3,
+  conics: 4,
+  statistics: 5,
+  calculus: 6,
+};
+
 const NOTE_FORMULAS: FormulaCard[] = [
   ...SETS_NOTES,
   ...FUNCTIONS_QUADRATIC_NOTES,
@@ -106,5 +115,7 @@ const NOTE_FORMULAS: FormulaCard[] = [
   ...CALCULUS_NOTES,
 ].flatMap((note) => note.formulaCards);
 
-/** Complete consolidated A-Level Formula Cheat Sheet (25 curated KaTeX formula cards). */
-export const ALL_FORMULAS: readonly FormulaCard[] = [...NOTE_FORMULAS, ...SUPPLEMENTAL_FORMULAS];
+/** Complete consolidated A-Level Formula Cheat Sheet (25 curated KaTeX formula cards, grouped by chapter). */
+export const ALL_FORMULAS: readonly FormulaCard[] = [...NOTE_FORMULAS, ...SUPPLEMENTAL_FORMULAS].sort(
+  (a, b) => TOPIC_SORT_ORDER[a.topicId] - TOPIC_SORT_ORDER[b.topicId],
+);

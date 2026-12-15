@@ -492,14 +492,15 @@ function renderProofSvg(topicId: TopicId, progress: number) {
   }
 
   if (topicId === 'sets') {
-    // Circles slide into overlap, pulse double-counted intersection, then invert for De Morgan
-    const mergeP = easeInOut((t - 0.08) / 0.32);
+    // Circles start separated (distance 188 > 2r=140) and slide cleanly into strong overlap (distance 80)
+    const mergeP = easeInOut((t - 0.05) / 0.28);
     const liftP = t > 0.55 && t < 0.8 ? easeInOut((t - 0.55) / 0.2) : 0;
     const demorgan = t >= 0.8;
-    const cxA = 148 + 38 * mergeP;
-    const cxB = 392 - 38 * mergeP;
+    const cxA = 176 + 54 * mergeP;
+    const cxB = 364 - 54 * mergeP;
     const cy = 122;
     const r = 70;
+    const isOverlapping = cxB - cxA < r * 2 - 4;
 
     return (
       <svg viewBox="0 0 540 245" className="cinema-svg" role="img" aria-label="แอนิเมชันรวมเข้าตัดออกและกฎเดอมอร์แกน">
@@ -537,10 +538,16 @@ function renderProofSvg(topicId: TopicId, progress: number) {
           strokeWidth="2.6"
         />
 
-        {!demorgan && mergeP > 0.35 ? (
+        {!demorgan && isOverlapping ? (
           <g clipPath="url(#cinema-set-a)">
-            <circle cx={cxB} cy={cy} r={r} fill="rgba(244, 208, 63, 0.65)" />
+            <circle cx={cxB} cy={cy} r={r} fill="rgba(244, 208, 63, 0.68)" />
           </g>
+        ) : null}
+
+        {!demorgan && isOverlapping && liftP <= 0.05 ? (
+          <text x="270" y={cy + 5} fill="#0B1020" fontSize="12" fontWeight="800" textAnchor="middle">
+            A ∩ B (×2)
+          </text>
         ) : null}
 
         {/* Lifted duplicate intersection badge */}

@@ -125,7 +125,7 @@ export function TopicOverviewPage() {
                               className="overview-subtopic-item"
                             >
                               <span className="overview-subtopic-item__title">
-                                {topic.order}.{note.order} {note.titleTh}
+                                {topic.order}.{note.order} <RichMathText text={note.titleTh} />
                               </span>
                               <span className="overview-subtopic-item__meta">
                                 {isDone ? (

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Bookmark, CheckCircle2, PenTool, RotateCcw, TriangleAlert, XCircle } from 'lucide-react';
 import type { ConfidenceLevel, GradeResult, Question, QuestionOptionId } from '../../types';
 import { Badge } from '../../components/ui/Badge';
@@ -110,6 +110,13 @@ export function QuestionCard({
   const [scratchpadOpen, setScratchpadOpen] = useState<boolean>(false);
   const [pacingResetKey, setPacingResetKey] = useState<number>(0);
   const [gradeResult, setGradeResult] = useState<GradeResult | null>(null);
+  const scratchpadWrapRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (scratchpadOpen && scratchpadWrapRef.current && typeof scratchpadWrapRef.current.scrollIntoView === 'function') {
+      scratchpadWrapRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }, [scratchpadOpen]);
 
   const isMock = mode === 'mock';
   const isProcedural = mode === 'procedural' || Boolean(question.isProcedural);
@@ -298,7 +305,11 @@ export function QuestionCard({
         <RichMathText text={question.stemTh} />
       </div>
 
-      {scratchpadOpen ? <ScratchpadCanvas questionId={question.id} /> : null}
+      {scratchpadOpen ? (
+        <div ref={scratchpadWrapRef}>
+          <ScratchpadCanvas questionId={question.id} />
+        </div>
+      ) : null}
 
       {question.type === 'mcq5' ? (
         <McqRenderer

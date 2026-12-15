@@ -177,8 +177,10 @@ export function RevisionNotePage() {
   const prevNote = currentIdx > 0 ? siblingNotes[currentIdx - 1] : null;
   const nextNote = currentIdx >= 0 && currentIdx < siblingNotes.length - 1 ? siblingNotes[currentIdx + 1] : null;
 
-  const extraTocItems: Array<{ id: string; labelTh: string }> = [
+  const leadingTocItems: Array<{ id: string; labelTh: string }> = [
     { id: 'note-visual-proof', labelTh: 'แอนิเมชันพิสูจน์ 3b1b' },
+  ];
+  const extraTocItems: Array<{ id: string; labelTh: string }> = [
     { id: 'note-guided-discovery', labelTh: 'ภารกิจทดลองก่อนจำสูตร' },
   ];
   if (note.formulaCards.length > 0) extraTocItems.push({ id: 'note-formulas', labelTh: 'สูตรสำคัญประจำหัวข้อ' });
@@ -218,7 +220,7 @@ export function RevisionNotePage() {
         </div>
       ) : null}
 
-      <header className="page-header">
+      <header className={`page-header${viewMode === 'interactive' ? ' page-header--compact-brilliant' : ''}`}>
         <div className="chapter-card__meta">
           <Badge variant="cobalt" size="sm">
             {topic.titleTh} · {topic.gradeLevel}
@@ -228,45 +230,51 @@ export function RevisionNotePage() {
               {note.examWeightBadgeTh}
             </Badge>
           ) : null}
-          <Badge variant="neutral" size="sm">
-            <Clock size={12} aria-hidden="true" /> อ่านประมาณ {note.readTimeMin} นาที
-          </Badge>
+          {viewMode === 'reading' ? (
+            <Badge variant="neutral" size="sm">
+              <Clock size={12} aria-hidden="true" /> อ่านประมาณ {note.readTimeMin} นาที
+            </Badge>
+          ) : null}
         </div>
 
-        <h1 data-testid="page-heading">{note.titleTh}</h1>
-        {note.titleEn ? <p className="page-eyebrow">{note.titleEn}</p> : null}
+        <h1 data-testid="page-heading">
+          <RichMathText text={note.titleTh} />
+        </h1>
+        {viewMode === 'reading' && note.titleEn ? <p className="page-eyebrow">{note.titleEn}</p> : null}
 
-        <div className="note-actions-bar">
-          <Button
-            variant={isCompleted ? 'primary' : 'secondary'}
-            size="sm"
-            data-testid="note-complete-btn"
-            aria-pressed={isCompleted}
-            leftIcon={<CheckCircle2 size={16} aria-hidden="true" />}
-            onClick={() => toggleSubtopicComplete(note.id)}
-          >
-            {isCompleted ? 'เรียนจบแล้ว ✓' : 'ทำเครื่องหมายว่าเรียนจบแล้ว'}
-          </Button>
+        {viewMode === 'reading' ? (
+          <div className="note-actions-bar">
+            <Button
+              variant={isCompleted ? 'primary' : 'secondary'}
+              size="sm"
+              data-testid="note-complete-btn"
+              aria-pressed={isCompleted}
+              leftIcon={<CheckCircle2 size={16} aria-hidden="true" />}
+              onClick={() => toggleSubtopicComplete(note.id)}
+            >
+              {isCompleted ? 'เรียนจบแล้ว ✓' : 'ทำเครื่องหมายว่าเรียนจบแล้ว'}
+            </Button>
 
-          <Button
-            variant={isBookmarked ? 'primary' : 'secondary'}
-            size="sm"
-            data-testid="note-bookmark-btn"
-            aria-pressed={isBookmarked}
-            leftIcon={<Bookmark size={16} aria-hidden="true" />}
-            onClick={() => toggleSubtopicBookmark(note.id)}
-          >
-            {isBookmarked ? 'บุ๊กมาร์กแล้ว' : 'บุ๊กมาร์กหน้านี้'}
-          </Button>
+            <Button
+              variant={isBookmarked ? 'primary' : 'secondary'}
+              size="sm"
+              data-testid="note-bookmark-btn"
+              aria-pressed={isBookmarked}
+              leftIcon={<Bookmark size={16} aria-hidden="true" />}
+              onClick={() => toggleSubtopicBookmark(note.id)}
+            >
+              {isBookmarked ? 'บุ๊กมาร์กแล้ว' : 'บุ๊กมาร์กหน้านี้'}
+            </Button>
 
-          <Link
-            to={buildPracticePath({ topic: topic.id, subtopic: note.id })}
-            className="btn btn--ghost btn--sm"
-          >
-            <ClipboardList size={15} aria-hidden="true" />
-            <span>ฝึกทำโจทย์หัวข้อนี้</span>
-          </Link>
-        </div>
+            <Link
+              to={buildPracticePath({ topic: topic.id, subtopic: note.id })}
+              className="btn btn--ghost btn--sm"
+            >
+              <ClipboardList size={15} aria-hidden="true" />
+              <span>ฝึกทำโจทย์หัวข้อนี้</span>
+            </Link>
+          </div>
+        ) : null}
 
         {/* SaveMyExams Reading Mode <-> Brilliant Step-by-Step Interactive Mode Switcher */}
         <div className="note-mode-switch" role="tablist" aria-label="เลือกรูปแบบการเรียน">
@@ -433,7 +441,9 @@ export function RevisionNotePage() {
                   className="btn btn--secondary btn--sm"
                 >
                   <ArrowLeft size={15} aria-hidden="true" />
-                  <span>ก่อนหน้า: {prevNote.titleTh}</span>
+                  <span>
+                    ก่อนหน้า: <RichMathText text={prevNote.titleTh} />
+                  </span>
                 </Link>
               ) : (
                 <Link to={ROUTES.NOTES} className="btn btn--ghost btn--sm">
@@ -449,7 +459,9 @@ export function RevisionNotePage() {
                   to={buildNotePath(topic.id, nextNote.id)}
                   className="btn btn--primary btn--sm"
                 >
-                  <span>ถัดไป: {nextNote.titleTh}</span>
+                  <span>
+                    ถัดไป: <RichMathText text={nextNote.titleTh} />
+                  </span>
                   <ArrowRight size={15} aria-hidden="true" />
                 </Link>
               ) : (
@@ -465,7 +477,11 @@ export function RevisionNotePage() {
           </nav>
         </div>
 
-        <NoteToc sections={note.sections} extraItems={extraTocItems} />
+        <NoteToc
+          sections={note.sections}
+          leadingItems={leadingTocItems}
+          extraItems={extraTocItems}
+        />
       </div>
       )}
     </div>

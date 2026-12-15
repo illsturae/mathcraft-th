@@ -71,7 +71,9 @@ export function BookmarksHubSection() {
                     <Badge variant="cobalt" size="sm">
                       {topic?.titleTh ?? note.topicId}
                     </Badge>
-                    <p style={{ margin: '6px 0 0', fontWeight: 600 }}>{note.titleTh}</p>
+                    <p style={{ margin: '6px 0 0', fontWeight: 600 }}>
+                      <RichMathText text={note.titleTh} />
+                    </p>
                   </div>
                   <div style={{ display: 'flex', gap: 'var(--space-2)' }}>
                     <Link

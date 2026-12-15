@@ -113,16 +113,16 @@ export function HomePage() {
                 className="btn btn--primary btn--md flagship-hero__cta-primary"
                 data-testid="home-start-brilliant-cta"
               >
-                <BookOpen size={17} strokeWidth={2} aria-hidden="true" />
-                <span>เริ่มเรียนแบบ Brilliant</span>
+                <BookOpen size={16} strokeWidth={2} aria-hidden="true" />
+                <span>เริ่มเรียน Brilliant</span>
               </Link>
               <Link to={ROUTES.PRACTICE} className="btn btn--md flagship-hero__cta-secondary">
-                <ClipboardList size={17} strokeWidth={2} aria-hidden="true" />
-                <span>ฝึกคลังโจทย์ &amp; OMR</span>
+                <ClipboardList size={16} strokeWidth={2} aria-hidden="true" />
+                <span>คลังโจทย์ &amp; OMR</span>
               </Link>
               <Link to={ROUTES.LABS} className="btn btn--md flagship-hero__cta-ghost">
-                <FlaskConical size={17} strokeWidth={2} aria-hidden="true" />
-                <span>3b1b &amp; 6 แล็บโต้ตอบ</span>
+                <FlaskConical size={16} strokeWidth={2} aria-hidden="true" />
+                <span>3b1b &amp; 6 แล็บ</span>
               </Link>
             </div>
           </div>
@@ -159,9 +159,9 @@ export function HomePage() {
       <section className="editorial-section" aria-labelledby="home-loop-heading">
         <div className="editorial-section__header">
           <h2 id="home-loop-heading" className="editorial-section__title">
-            วงจรการฝึกฝนแบบ SaveMyExams × Brilliant × 3Blue1Brown สำหรับข้อสอบไทย
+            วงจรการฝึกฝนแบบ SaveMyExams × Brilliant × 3Blue1Brown
           </h2>
-          <Link to={ROUTES.FORMULAS} className="btn btn--ghost btn--sm">
+          <Link to={ROUTES.FORMULAS} className="btn btn--secondary btn--sm">
             <Sigma size={15} strokeWidth={2} aria-hidden="true" />
             <span>คลังสูตร A-Level</span>
           </Link>
@@ -175,7 +175,7 @@ export function HomePage() {
             <span className="study-step-card__num tabular-nums">1</span>
             <h3 className="study-step-card__title">เรียนสรุปแบบ Brilliant Interactive หรือ SaveMyExams</h3>
             <p className="study-step-card__desc">
-              สลับได้ทั้งโหมดเรียนทีละขั้นพร้อม XP แบบ Brilliant และโหมดชีทสรุปครบ {visibleNotes.length} บทย่อยพร้อมตัวอย่างและเช็กความเข้าใจ
+              สลับได้ทั้งโหมดเรียนทีละด่านพร้อมเช็กความเข้าใจ Active Recall และโหมดชีทสรุปครบ {visibleNotes.length} บทย่อย
             </p>
           </Link>
 
@@ -217,10 +217,10 @@ export function HomePage() {
       <section className="editorial-section" aria-labelledby="home-curriculum-heading">
         <div className="editorial-section__header">
           <h2 id="home-curriculum-heading" className="editorial-section__title">
-            บทเรียนในสาย {activeTrack.shortTitleTh} ({visibleTopics.length} บท · ครบ{' '}
-            {visibleStrands.length} สาระ)
+            {visibleTopics.length} บทแกนหลัก High-ROI · {activeTrack.shortTitleTh} (ครอบคลุม{' '}
+            {visibleStrands.length} สาระ สสวท. 2560)
           </h2>
-          <Link to={ROUTES.PROGRESS} className="btn btn--ghost btn--sm">
+          <Link to={ROUTES.PROGRESS} className="btn btn--secondary btn--sm">
             <span>ดูวิเคราะห์จุดแข็ง-จุดอ่อน</span>
           </Link>
         </div>
@@ -229,6 +229,13 @@ export function HomePage() {
           const strandTopics = visibleTopics
             .filter((t) => t.strandId === strand.id)
             .sort((a, b) => a.order - b.order);
+
+          const gridClass =
+            strandTopics.length === 1
+              ? 'chapter-grid--single'
+              : strandTopics.length === 2
+                ? 'chapter-grid--pair'
+                : 'editorial-grid';
 
           return (
             <div key={strand.id} className="strand-section">
@@ -242,7 +249,7 @@ export function HomePage() {
                 </span>
               </div>
 
-              <div className="editorial-grid">
+              <div className={gridClass}>
                 {strandTopics.map((topic) => {
                   const notes = getNotesByTopic(topic.id);
                   const doneCount = notes.filter((n) => completedSet.has(n.id)).length;
@@ -251,60 +258,90 @@ export function HomePage() {
                     [...ALL_QUESTIONS],
                     store.questionAttempts,
                   );
+                  const isWideSingle = strandTopics.length === 1;
 
                   return (
-                    <Card key={topic.id} as="article" variant="surface" padding="md">
-                      <div className="chapter-card__meta">
-                        <Badge variant="cobalt" size="sm">
-                          {topic.gradeLevel}
-                        </Badge>
-                        <Badge variant={MASTERY_BADGE_VARIANT[mastery.status]} size="sm">
-                          {mastery.statusLabelTh}
-                        </Badge>
-                        {topic.isHighRoi ? (
-                          <Badge variant="emerald" size="sm">
-                            บทน่าเก็บ
+                    <Card
+                      key={topic.id}
+                      as="article"
+                      variant="surface"
+                      padding="md"
+                      className={`chapter-card${isWideSingle ? ' chapter-card--wide' : ''}`}
+                    >
+                      <div className="chapter-card__main">
+                        <div className="chapter-card__meta">
+                          <Badge variant="cobalt" size="sm">
+                            {topic.gradeLevel}
                           </Badge>
-                        ) : null}
+                          <Badge variant={MASTERY_BADGE_VARIANT[mastery.status]} size="sm">
+                            {mastery.statusLabelTh}
+                          </Badge>
+                          {topic.isHighRoi ? (
+                            <Badge variant="emerald" size="sm">
+                              บทน่าเก็บ
+                            </Badge>
+                          ) : null}
+                        </div>
+
+                        <h4 className="chapter-card__title">{topic.titleTh}</h4>
+                        <RichMathText
+                          as="p"
+                          text={topic.descriptionTh}
+                          className="chapter-card__desc"
+                        />
                       </div>
 
-                      <h4 className="chapter-card__title">{topic.titleTh}</h4>
-                      <RichMathText
-                        as="p"
-                        text={topic.descriptionTh}
-                        className="chapter-card__desc"
-                      />
+                      {isWideSingle ? (
+                        <div className="chapter-card__subtopics-preview">
+                          <span className="chapter-card__subtopics-label">
+                            บทย่อยในบทนี้ ({notes.length} บทย่อย)
+                          </span>
+                          <div className="chapter-card__subtopic-pills">
+                            {notes.map((n) => (
+                              <Link
+                                key={n.id}
+                                to={buildNotePath(topic.id, n.id)}
+                                className="chapter-card__subtopic-pill"
+                              >
+                                <RichMathText text={n.titleTh} />
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+                      ) : null}
 
-                      <ProgressBar
-                        value={doneCount}
-                        max={notes.length}
-                        label={`อ่านสรุปแล้ว ${doneCount}/${notes.length} บทย่อย`}
-                        showPercentage={false}
-                      />
+                      <div className="chapter-card__footer">
+                        <ProgressBar
+                          value={doneCount}
+                          max={notes.length}
+                          label={`อ่านสรุปแล้ว ${doneCount}/${notes.length} บทย่อย`}
+                          showPercentage={false}
+                        />
 
-                      <div className="chapter-card__links">
-                        {notes[0] ? (
+                        <div className="chapter-card__links">
+                          {notes[0] ? (
+                            <Link
+                              to={buildNotePath(topic.id, notes[0].id)}
+                              className="btn btn--primary btn--sm"
+                            >
+                              อ่านสรุป
+                            </Link>
+                          ) : null}
+                          {topic.featuredLabId ? (
+                            <Link
+                              to={buildLabPath(topic.featuredLabId)}
+                              className="btn btn--secondary btn--sm"
+                            >
+                              เปิดแล็บ
+                            </Link>
+                          ) : null}
                           <Link
-                            to={buildNotePath(topic.id, notes[0].id)}
-                            className="btn btn--primary btn--sm"
-                          >
-                            อ่านสรุปเนื้อหา
-                          </Link>
-                        ) : null}
-                        {topic.featuredLabId ? (
-                          <Link
-                            to={buildLabPath(topic.featuredLabId)}
+                            to={buildPracticePath({ topic: topic.id })}
                             className="btn btn--secondary btn--sm"
                           >
-                            เปิดแล็บ
+                            ฝึกโจทย์
                           </Link>
-                        ) : null}
-                        <Link
-                          to={buildPracticePath({ topic: topic.id })}
-                          className="btn btn--ghost btn--sm"
-                        >
-                          ฝึกโจทย์
-                        </Link>
+                        </div>
                       </div>
                     </Card>
                   );

@@ -145,7 +145,6 @@ export const SETS_NOTES: readonly SubtopicNote[] = [
         ],
         conditionTh: 'ใช้ได้กับเซตจำกัด $A$ ทุกเซต (รวมถึง $A = \\varnothing$ ที่ได้ $n(P(\\varnothing)) = 2^0 = 1$)',
         relatedLabId: 'lab-sets',
-        relatedLabPresetId: 'sym-diff',
         keywords: ['พาวเวอร์เซต', 'สับเซต', 'power set', 'subset'],
       },
       {
@@ -451,7 +450,7 @@ export const SETS_NOTES: readonly SubtopicNote[] = [
         subtopicId: 'sets-cardinality-problems',
         examTrack: 'both',
         titleTh: 'หลักการรวมเข้า-ตัดออก 3 เซต',
-        latex: 'n(A \\cup B \\cup C) = n(A)+n(B)+n(C)-n(A\\cap B)-n(A\\cap C)-n(B\\cap C)+n(A\\cap B\\cap C)',
+        latex: '\\begin{gathered} n(A \\cup B \\cup C) = n(A) + n(B) + n(C) \\\\[4pt] -\\, n(A\\cap B) - n(A\\cap C) - n(B\\cap C) \\\\[4pt] +\\, n(A\\cap B\\cap C) \\end{gathered}',
         variablesTh: [
           '$n(X)$ แทนจำนวนสมาชิกของเซตจำกัด $X$',
           'บวกเดี่ยว ลบคู่ บวกสาม เสมอ (Alternating signs)',

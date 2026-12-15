@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { ChevronDown, ChevronRight } from 'lucide-react';
 import type { TopicId } from '../../types';
 import { buildNotePath } from '../../app/routes';
+import { RichMathText } from '../../components/math/RichMathText';
 import {
   ALL_QUESTIONS,
   STRANDS,
@@ -132,7 +133,7 @@ export function SidebarTopicTree({ onSelectSubtopic }: SidebarTopicTreeProps) {
                                 aria-current={isActive ? 'page' : undefined}
                                 onClick={onSelectSubtopic}
                               >
-                                <span>{note.titleTh}</span>
+                                <RichMathText text={note.titleTh} />
                                 {isDone ? (
                                   <span
                                     className="topic-tree__check"

@@ -117,17 +117,6 @@ export function CalculusLab({ initialPresetId, compact = false }: InteractiveLab
   }, [initialPresetId]);
 
   const fnDef = CALCULUS_FUNCTIONS[state.fnId];
-  const [yMin, yMax] = fnDef.yRange;
-
-  const plot = useMemo(
-    () => createPlotTransform(SVG_W, SVG_H, X_MIN, X_MAX, yMin, yMax),
-    [yMin, yMax],
-  );
-
-  const curvePath = useMemo(() => {
-    const pts = sampleCalculusCurve(state.fnId, X_MIN, X_MAX, yMin, yMax, 180);
-    return pointsToSvgPath(pts, plot);
-  }, [state.fnId, yMin, yMax, plot]);
 
   const deriv = useMemo(
     () => computeDerivativeAnalysis(state.fnId, state.x0, state.h),
@@ -139,9 +128,41 @@ export function CalculusLab({ initialPresetId, compact = false }: InteractiveLab
     [state.fnId, state.a, state.b, state.n, state.rule],
   );
 
+  const [yMin, yMax] = useMemo<[number, number]>(() => {
+    const [baseMin, baseMax] = fnDef.yRange;
+    if (state.tab !== 'integral') {
+      return [baseMin, baseMax];
+    }
+    let lo = baseMin;
+    let hi = baseMax;
+    for (const s of integ.slices) {
+      const vals = [s.sampleY, s.yLeft, s.yRight];
+      for (const v of vals) {
+        if (Number.isFinite(v)) {
+          if (v < lo) lo = v;
+          if (v > hi) hi = v;
+        }
+      }
+    }
+    const pad = Math.max(1, (hi - lo) * 0.12);
+    const nextMin = lo < baseMin ? Math.floor(lo - pad) : baseMin;
+    const nextMax = hi > baseMax ? Math.ceil(hi + pad) : baseMax;
+    return [nextMin, nextMax];
+  }, [fnDef.yRange, state.tab, integ.slices]);
+
+  const plot = useMemo(
+    () => createPlotTransform(SVG_W, SVG_H, X_MIN, X_MAX, yMin, yMax),
+    [yMin, yMax],
+  );
+
+  const curvePath = useMemo(() => {
+    const pts = sampleCalculusCurve(state.fnId, X_MIN, X_MAX, yMin, yMax, 180);
+    return pointsToSvgPath(pts, plot);
+  }, [state.fnId, yMin, yMax, plot]);
+
   const yTicks = useMemo(() => {
     const span = yMax - yMin;
-    const step = span > 10 ? 2 : 1;
+    const step = span > 24 ? 5 : span > 12 ? 3 : span > 10 ? 2 : 1;
     const list: number[] = [];
     const start = Math.ceil(yMin / step) * step;
     for (let y = start; y <= yMax; y += step) {
@@ -975,7 +996,9 @@ export function CalculusLab({ initialPresetId, compact = false }: InteractiveLab
         <Tabs
           items={tabItems}
           activeId={state.tab}
-          onChange={(id) => setState((prev) => ({ ...prev, tab: id as CalculusTab }))}
+          onChange={(id) =>
+            setState((prev) => ({ ...prev, tab: id as CalculusTab, activePresetId: null }))
+          }
           ariaLabel="เลือกโหมดห้องทดลองแคลคูลัส"
           keepMounted={false}
         />

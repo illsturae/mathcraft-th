@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { BookMarked, CircleCheck, Lightbulb, Sigma, TriangleAlert } from 'lucide-react';
 import type { CalloutVariant } from '../../types';
+import { RichMathText } from '../math/RichMathText';
 
 export type VisualCalloutVariant = 'formula' | 'definition' | 'tip' | 'warning' | 'ipst';
 export type CalloutInputVariant = VisualCalloutVariant | CalloutVariant;
@@ -67,11 +68,11 @@ export function Callout({
       className={`callout callout--${normalized}${className ? ` ${className}` : ''}`}
       data-variant={normalized}
       data-testid={resolvedTestId}
-      aria-label={resolvedTitle}
+      aria-label={resolvedTitle.replace(/\$/g, '')}
     >
       <div className="callout__header">
         {renderVariantIcon(normalized)}
-        <span>{resolvedTitle}</span>
+        <RichMathText text={resolvedTitle} />
       </div>
       <div className="callout__body">{children}</div>
     </aside>

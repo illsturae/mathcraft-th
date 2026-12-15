@@ -137,12 +137,16 @@ export function StrengthsWeaknessesPage() {
                 </div>
 
                 <ProgressBar
-                  value={summary.correctCount}
-                  max={Math.max(1, summary.attemptedCount)}
+                  value={
+                    summary.weightedScorePct !== null
+                      ? summary.weightedScorePct
+                      : summary.attemptedCount
+                  }
+                  max={summary.weightedScorePct !== null ? 100 : 3}
                   label={
                     summary.weightedScorePct !== null
                       ? `คะแนนความเชี่ยวชาญ ${summary.weightedScorePct}%`
-                      : 'กำลังเก็บข้อมูล (< 3 ข้อ)'
+                      : `กำลังเก็บข้อมูล (${summary.attemptedCount}/3 ข้อก่อนประเมิน)`
                   }
                   showPercentage={false}
                 />
@@ -171,7 +175,7 @@ export function StrengthsWeaknessesPage() {
 
       {recommendations.length > 0 ? (
         <section className="editorial-section" aria-labelledby="roi-recs-heading">
-          <h2 id="roi-recs-heading" className="editorial-section__title">
+          <h2 id="roi-recs-heading" className="editorial-section__title" style={{ marginBottom: 'var(--space-4)' }}>
             แผนแนะนำการอ่านและฝึกทำโจทย์ (High-ROI บทน่าเก็บ)
           </h2>
           <div className="editorial-grid">
@@ -180,33 +184,37 @@ export function StrengthsWeaknessesPage() {
               if (!recTopic) return null;
               const notes = getNotesByTopic(rec.topicId);
               return (
-                <Card key={rec.topicId} variant="surface" padding="md">
-                  <div className="chapter-card__meta">
-                    <Badge variant="cobalt" size="sm">
-                      {recTopic.gradeLevel}
-                    </Badge>
-                    <Badge variant="neutral" size="sm">
-                      {rec.summary.statusLabelTh}
-                    </Badge>
+                <Card key={rec.topicId} variant="surface" padding="md" className="chapter-card">
+                  <div className="chapter-card__main">
+                    <div className="chapter-card__meta">
+                      <Badge variant="cobalt" size="sm">
+                        {recTopic.gradeLevel}
+                      </Badge>
+                      <Badge variant="neutral" size="sm">
+                        {rec.summary.statusLabelTh}
+                      </Badge>
+                    </div>
+                    <h3 className="chapter-card__title">{recTopic.titleTh}</h3>
+                    <p className="chapter-card__desc">{rec.reasonTh}</p>
                   </div>
-                  <h3 className="chapter-card__title">{recTopic.titleTh}</h3>
-                  <p className="chapter-card__desc">{rec.reasonTh}</p>
-                  <div className="chapter-card__links">
-                    <Link
-                      to={buildPracticePath({ topic: rec.topicId })}
-                      className="btn btn--primary btn--sm"
-                    >
-                      <span>เริ่มฝึกโจทย์</span>
-                      <ArrowRight size={14} aria-hidden="true" />
-                    </Link>
-                    {notes[0] ? (
+                  <div className="chapter-card__footer">
+                    <div className="chapter-card__links">
                       <Link
-                        to={buildNotePath(rec.topicId, notes[0].id)}
-                        className="btn btn--ghost btn--sm"
+                        to={buildPracticePath({ topic: rec.topicId })}
+                        className="btn btn--primary btn--sm"
                       >
-                        ทบทวนสรุป
+                        <span>เริ่มฝึกโจทย์</span>
+                        <ArrowRight size={14} aria-hidden="true" />
                       </Link>
-                    ) : null}
+                      {notes[0] ? (
+                        <Link
+                          to={buildNotePath(rec.topicId, notes[0].id)}
+                          className="btn btn--secondary btn--sm"
+                        >
+                          ทบทวนสรุป
+                        </Link>
+                      ) : null}
+                    </div>
                   </div>
                 </Card>
               );

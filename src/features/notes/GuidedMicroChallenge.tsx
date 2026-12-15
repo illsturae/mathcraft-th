@@ -115,9 +115,9 @@ export function GuidedMicroChallenge({ topicId, onSolved }: GuidedMicroChallenge
               onClick={() => toggleRegion('outside')}
             />
             <circle
-              cx="132"
+              cx="128"
               cy="95"
-              r="58"
+              r="56"
               fill={vennSelected.includes('onlyA') ? '#93C5FD' : '#FFFFFF'}
               fillOpacity="0.82"
               stroke="#1D4ED8"
@@ -126,9 +126,9 @@ export function GuidedMicroChallenge({ topicId, onSolved }: GuidedMicroChallenge
               onClick={() => toggleRegion('onlyA')}
             />
             <circle
-              cx="208"
+              cx="212"
               cy="95"
-              r="58"
+              r="56"
               fill={vennSelected.includes('onlyB') ? '#93C5FD' : '#FFFFFF'}
               fillOpacity="0.82"
               stroke="#047857"
@@ -137,13 +137,25 @@ export function GuidedMicroChallenge({ topicId, onSolved }: GuidedMicroChallenge
               onClick={() => toggleRegion('onlyB')}
             />
             {vennSelected.includes('both') ? (
-              <ellipse cx="170" cy="95" rx="20" ry="44" fill="#3B82F6" fillOpacity="0.65" />
+              <ellipse cx="170" cy="95" rx="14" ry="36" fill="#3B82F6" fillOpacity="0.65" />
             ) : null}
-            <text x="20" y="28" fill="#42526E" fontSize="12" fontWeight="700">U</text>
-            <text x="106" y="99" fill="#14213D" fontSize="12" fontWeight="700" textAnchor="middle">A − B</text>
-            <text x="170" y="99" fill="#14213D" fontSize="12" fontWeight="700" textAnchor="middle">A ∩ B</text>
-            <text x="234" y="99" fill="#14213D" fontSize="12" fontWeight="700" textAnchor="middle">B − A</text>
-            <text x="280" y="164" fill="#42526E" fontSize="12" fontWeight="600" textAnchor="middle">นอก A ∪ B</text>
+            <text x="20" y="26" fill="#42526E" fontSize="12" fontWeight="700">U</text>
+            <text x="104" y="99" fill="#14213D" fontSize="11.5" fontWeight="700" textAnchor="middle">A − B</text>
+            <text
+              x="170"
+              y="99"
+              fill="#14213D"
+              fontSize="10.5"
+              fontWeight="700"
+              textAnchor="middle"
+              paintOrder="stroke"
+              stroke="#FFFFFF"
+              strokeWidth="3"
+            >
+              A∩B
+            </text>
+            <text x="236" y="99" fill="#14213D" fontSize="11.5" fontWeight="700" textAnchor="middle">B − A</text>
+            <text x="278" y="166" fill="#42526E" fontSize="11.5" fontWeight="600" textAnchor="middle">นอก A ∪ B</text>
           </svg>
 
           <div className="guided-discovery__controls">
@@ -391,9 +403,22 @@ export function GuidedMicroChallenge({ topicId, onSolved }: GuidedMicroChallenge
             strokeWidth="2.5"
           />
           <circle cx={sx(calcX0)} cy={sy(y0)} r="5.5" fill={isSolved ? '#047857' : '#B91C1C'} />
-          <text x="14" y="22" fill="#14213D" fontSize="12" fontWeight="700">
-            ความชัน f&prime;({calcX0.toFixed(1)}) = {slope.toFixed(1)}
-          </text>
+          <g transform="translate(154, 8)">
+            <rect
+              x="0"
+              y="0"
+              width="174"
+              height="24"
+              rx="12"
+              fill="#FFFFFF"
+              fillOpacity="0.92"
+              stroke="#E2E8F0"
+              strokeWidth="1"
+            />
+            <text x="87" y="16" fill="#14213D" fontSize="11.5" fontWeight="700" textAnchor="middle">
+              ความชัน f&prime;({calcX0.toFixed(1)}) = {slope.toFixed(1)}
+            </text>
+          </g>
         </svg>
         <div className="guided-discovery__controls">
           <RichMathText
@@ -448,7 +473,9 @@ export function GuidedMicroChallenge({ topicId, onSolved }: GuidedMicroChallenge
           </div>
         ) : (
           <span className="guided-discovery__hint">
-            ลองปรับค่าด้านบนจนเงื่อนไขภารกิจเป็นจริงเพื่อปลดล็อกจุดเช็กพอยต์นี้
+            {topicId === 'sets'
+              ? 'คลิกเลือกบริเวณบนแผนภาพเวนน์หรือปุ่มด้านบนให้ตรงเงื่อนไขเพื่อปลดล็อกจุดเช็กพอยต์นี้'
+              : 'เลื่อนแถบปรับค่าด้านบนจนเงื่อนไขภารกิจเป็นจริงเพื่อปลดล็อกจุดเช็กพอยต์นี้'}
           </span>
         )}
         <Link to={buildLabPath(TOPIC_TO_LAB[topicId])} className="btn btn--ghost btn--sm">
