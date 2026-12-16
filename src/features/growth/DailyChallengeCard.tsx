@@ -140,12 +140,12 @@ export function DailyChallengeCard({ dateKeyOverride }: DailyChallengeCardProps)
         <div className="daily-challenge__badges">
           <span className="daily-pill daily-pill--streak tabular-nums" data-testid="daily-streak-badge">
             <Flame size={15} aria-hidden="true" />
-            <span>🔥 สตรีค {streakDays} วันติด</span>
+            <span>สตรีค {streakDays} วันติด</span>
           </span>
           <span className="daily-pill daily-pill--xp tabular-nums" data-testid="daily-xp-badge">
             <Zap size={14} aria-hidden="true" />
             <span>
-              ⚡ {xpTotal} XP · เลเวล {level}
+              {xpTotal} XP · เลเวล {level}
             </span>
           </span>
         </div>
@@ -173,7 +173,7 @@ export function DailyChallengeCard({ dateKeyOverride }: DailyChallengeCardProps)
         {alreadyCompletedToday ? (
           <Badge variant="emerald" size="md">
             <CheckCircle2 size={14} aria-hidden="true" />
-            <span>พิชิตวันนี้แล้ว ✓</span>
+            <span>พิชิตวันนี้แล้ว</span>
           </Badge>
         ) : (
           <Badge variant="amber" size="md">

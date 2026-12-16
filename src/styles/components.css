@@ -343,6 +343,25 @@
   display: none;
 }
 
+@media (max-width: 639px) {
+  .tabs__list {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    gap: var(--space-1);
+    padding-bottom: var(--space-1);
+  }
+
+  .tabs__tab {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 0.5rem 0.65rem;
+    font-size: var(--text-xs);
+    white-space: normal;
+    text-align: center;
+    line-height: 1.35;
+  }
+}
+
 /* ---------- Modal (Accessible Portal Dialog) ---------- */
 .modal-backdrop {
   position: fixed;

@@ -269,7 +269,7 @@ export function ShareReadinessCard({
       );
     }
 
-    let strongestChapterTh = 'เซต (บทน่าเก็บหลัก)';
+    let strongestChapterTh = 'ยังไม่ได้วัดระดับ (เริ่มทดสอบ 3 นาที)';
     let nextFocusChapterTh = 'ฟังก์ชันกำลังสองและพาราโบลา';
 
     if (diag && diag.chapterScores.length > 0 && (diagnosticOverride || readiness.totalAttempted < 3)) {
@@ -436,11 +436,11 @@ export function ShareReadinessCard({
             <div className="share-readiness-preview__chips">
               <span className="share-preview-chip share-preview-chip--streak tabular-nums">
                 <Flame size={13} aria-hidden="true" />
-                <span>🔥 {snapshot.streakDays} วัน</span>
+                <span>{snapshot.streakDays} วัน</span>
               </span>
               <span className="share-preview-chip share-preview-chip--xp tabular-nums">
                 <Zap size={13} aria-hidden="true" />
-                <span>⚡ {snapshot.xpTotal} XP</span>
+                <span>{snapshot.xpTotal} XP</span>
               </span>
             </div>
           </div>
@@ -510,7 +510,7 @@ export function ShareReadinessCard({
               }
               onClick={handleCopyText}
             >
-              {copied ? 'คัดลอกแล้ว ✓' : 'คัดลอกข้อความแชร์ LINE / Studygram'}
+              {copied ? 'คัดลอกแล้ว' : 'คัดลอกข้อความแชร์ LINE / Studygram'}
             </Button>
           </div>
 

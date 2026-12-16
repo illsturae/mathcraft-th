@@ -172,7 +172,7 @@ describe('Cycle 2: Retention (Daily Challenge & Global XP), $0 CAC Viral Sharing
     const copyBtn = within(shareCard).getByTestId('share-copy-text-btn');
     expect(copyBtn).toHaveAttribute('data-copied', 'false');
     await user.click(copyBtn);
-    expect(copyBtn).toHaveTextContent('คัดลอกแล้ว ✓');
+    expect(copyBtn).toHaveTextContent('คัดลอกแล้ว');
     expect(copyBtn).toHaveAttribute('data-copied', 'true');
 
     // PNG download click does not crash in jsdom
@@ -206,7 +206,7 @@ describe('Cycle 2: Retention (Daily Challenge & Global XP), $0 CAC Viral Sharing
     assertSequentialHeadings(container);
 
     await user.click(within(shareCard).getByTestId('share-copy-text-btn'));
-    expect(within(shareCard).getByTestId('share-copy-text-btn')).toHaveTextContent('คัดลอกแล้ว ✓');
+    expect(within(shareCard).getByTestId('share-copy-text-btn')).toHaveTextContent('คัดลอกแล้ว');
     await user.click(within(shareCard).getByTestId('share-download-png-btn'));
     expect(shareCard).toHaveTextContent('บันทึกการ์ด IG Story (PNG) เรียบร้อย ✓');
   });

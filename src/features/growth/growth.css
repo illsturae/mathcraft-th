@@ -267,8 +267,10 @@
 }
 
 .pricing-tier-card--recommended {
-  border: 2px solid var(--accent-cobalt);
-  box-shadow: var(--shadow-md);
+  border: 1px solid var(--accent-cobalt);
+  box-shadow:
+    0 0 0 1px var(--accent-cobalt),
+    var(--shadow-md);
   background-color: var(--bg-surface);
 }
 
@@ -1499,8 +1501,14 @@
 
 .pricing-roadmap-pills {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
   gap: var(--space-2);
+}
+
+@media (min-width: 1080px) {
+  .pricing-roadmap-pills {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
 }
 
 .pricing-roadmap-pill {
