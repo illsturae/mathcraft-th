@@ -921,8 +921,8 @@
 }
 
 .tcas-gauge {
-  padding-top: 30px;
-  padding-bottom: 6px;
+  padding-top: 32px;
+  padding-bottom: 32px;
 }
 
 .tcas-gauge__track {
@@ -955,13 +955,13 @@
   content: '';
   display: block;
   width: 2px;
-  height: 18px;
+  height: 16px;
   margin-top: 2px;
   border-radius: 1px;
 }
 
 .tcas-gauge__marker span {
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   padding: 1px 6px;
@@ -970,12 +970,34 @@
   border: 1px solid var(--border-subtle);
 }
 
+/* National mean staggered BELOW the track with an upward tick so it can never collide with Target above */
+.tcas-gauge__marker--mean {
+  top: auto;
+  bottom: -28px;
+}
+
+.tcas-gauge__marker--mean::before {
+  content: '';
+  display: block;
+  width: 2px;
+  height: 16px;
+  margin-bottom: 2px;
+  border-radius: 1px;
+  background-color: var(--border-strong);
+}
+
+.tcas-gauge__marker--mean::after {
+  display: none;
+}
+
 .tcas-gauge__marker--mean span {
   color: var(--ink-secondary);
 }
 
-.tcas-gauge__marker--mean::after {
-  background-color: var(--border-strong);
+/* Target faculty score anchored ABOVE the track with a downward tick */
+.tcas-gauge__marker--target {
+  top: -28px;
+  bottom: auto;
 }
 
 .tcas-gauge__marker--target span {

@@ -98,6 +98,37 @@
   color: var(--semantic-crimson);
 }
 
+@media (max-width: 767px) {
+  .practice-stepper-wrap {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    max-height: none;
+    -webkit-overflow-scrolling: touch;
+    padding: 8px;
+    gap: 6px;
+  }
+
+  .practice-stepper-btn {
+    min-width: 44px;
+    min-height: 44px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-pill);
+  }
+
+  .mcq-strike-btn {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+}
+
 /* Question Card */
 .question-card {
   display: flex;

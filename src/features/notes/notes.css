@@ -436,16 +436,22 @@
 
 .formulas-tabs {
   display: inline-flex;
+  flex-wrap: wrap;
   gap: 4px;
   padding: 3px;
   background-color: var(--bg-surface-alt);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
+  max-width: 100%;
 }
 
 .formulas-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   min-height: 40px;
-  padding: var(--space-1) var(--space-4);
+  padding: var(--space-1) var(--space-3);
   border: 1px solid transparent;
   border-radius: calc(var(--radius-md) - 2px);
   background: transparent;
@@ -461,6 +467,24 @@
   color: var(--accent-cobalt);
   border-color: var(--accent-cobalt-border);
   box-shadow: var(--shadow-xs);
+}
+
+.formulas-tab-btn--cram[aria-selected='true'] {
+  color: var(--semantic-amber-dark);
+  border-color: var(--semantic-amber-border);
+  background-color: var(--semantic-amber-bg);
+}
+
+.formulas-cram-callout {
+  margin-bottom: var(--space-5);
+}
+
+.formulas-cram-rules {
+  margin: 0;
+  padding-left: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
 }
 
 .formulas-select {

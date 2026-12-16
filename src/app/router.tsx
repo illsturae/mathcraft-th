@@ -12,12 +12,13 @@ import {
   TrackPicker,
 } from '../features/curriculum';
 import { FlashcardDeckPage } from '../features/flashcards';
+import { DiagnosticQuizPage, PricingPage, SidebarProCard } from '../features/growth';
 import { InteractiveLabsPage } from '../features/interactives';
 import { MockExamPage } from '../features/mock';
 import { FormulaSheetPage, RevisionNotePage } from '../features/notes';
 import { TargetTestPage, TopicPracticePage } from '../features/practice';
 import { MistakeNotebookPage, StrengthsWeaknessesPage } from '../features/progress';
-import { EnsureProgressProvider, useOptionalProgress } from '../storage';
+import { EnsureGrowthProvider, EnsureProgressProvider, useOptionalProgress } from '../storage';
 import { getRouteMeta, ROUTES } from './routes';
 
 function RouteDocumentEffects() {
@@ -61,6 +62,7 @@ function ShellLayout({ shellProps }: { shellProps?: Omit<AppShellProps, 'childre
       <AppShell
         {...shellProps}
         sidebarTopSlot={shellProps?.sidebarTopSlot ?? <TrackPicker />}
+        sidebarPromoSlot={shellProps?.sidebarPromoSlot ?? <SidebarProCard />}
         sidebarTreeSlot={shellProps?.sidebarTreeSlot ?? <SidebarTopicTree />}
         onOpenSearch={handleOpenSearch}
         storageWarning={effectiveStorageWarning}
@@ -105,24 +107,28 @@ export interface AppRoutesProps {
 export function AppRoutes({ shellProps }: AppRoutesProps) {
   return (
     <EnsureProgressProvider>
-      <RouteDocumentEffects />
-      <Routes>
-        <Route element={<ShellLayout shellProps={shellProps} />}>
-          <Route path={ROUTES.HOME} element={<HomePage />} />
-          <Route path={ROUTES.NOTES} element={<TopicOverviewPage />} />
-          <Route path={ROUTES.NOTE_DETAIL} element={<RevisionNotePage />} />
-          <Route path={ROUTES.FORMULAS} element={<FormulaSheetPage />} />
-          <Route path={ROUTES.LABS} element={<InteractiveLabsPage />} />
-          <Route path={ROUTES.LAB_DETAIL} element={<InteractiveLabsPage />} />
-          <Route path={ROUTES.PRACTICE} element={<TopicPracticePage />} />
-          <Route path={ROUTES.TARGET_TEST} element={<TargetTestPage />} />
-          <Route path={ROUTES.MOCK} element={<MockExamPage />} />
-          <Route path={ROUTES.FLASHCARDS} element={<FlashcardDeckPage />} />
-          <Route path={ROUTES.MISTAKES} element={<MistakeNotebookPage />} />
-          <Route path={ROUTES.PROGRESS} element={<StrengthsWeaknessesPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Route>
-      </Routes>
+      <EnsureGrowthProvider>
+        <RouteDocumentEffects />
+        <Routes>
+          <Route element={<ShellLayout shellProps={shellProps} />}>
+            <Route path={ROUTES.HOME} element={<HomePage />} />
+            <Route path={ROUTES.NOTES} element={<TopicOverviewPage />} />
+            <Route path={ROUTES.NOTE_DETAIL} element={<RevisionNotePage />} />
+            <Route path={ROUTES.FORMULAS} element={<FormulaSheetPage />} />
+            <Route path={ROUTES.LABS} element={<InteractiveLabsPage />} />
+            <Route path={ROUTES.LAB_DETAIL} element={<InteractiveLabsPage />} />
+            <Route path={ROUTES.PRACTICE} element={<TopicPracticePage />} />
+            <Route path={ROUTES.TARGET_TEST} element={<TargetTestPage />} />
+            <Route path={ROUTES.MOCK} element={<MockExamPage />} />
+            <Route path={ROUTES.FLASHCARDS} element={<FlashcardDeckPage />} />
+            <Route path={ROUTES.MISTAKES} element={<MistakeNotebookPage />} />
+            <Route path={ROUTES.PROGRESS} element={<StrengthsWeaknessesPage />} />
+            <Route path={ROUTES.PRICING} element={<PricingPage />} />
+            <Route path={ROUTES.DIAGNOSTIC} element={<DiagnosticQuizPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Route>
+        </Routes>
+      </EnsureGrowthProvider>
     </EnsureProgressProvider>
   );
 }

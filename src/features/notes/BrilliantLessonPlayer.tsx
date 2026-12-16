@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -20,6 +20,7 @@ import { Callout } from '../../components/ui/Callout';
 import { FormulaCard } from '../../components/math/FormulaCard';
 import { MathFormula } from '../../components/math/MathFormula';
 import { RichMathText } from '../../components/math/RichMathText';
+import { useOptionalGrowth } from '../../storage';
 import { ConceptCheckCard } from './ConceptCheckCard';
 import { GuidedMicroChallenge } from './GuidedMicroChallenge';
 import { VisualProofCinema } from './VisualProofCinema';
@@ -215,6 +216,9 @@ export function BrilliantLessonPlayer({
   onToggleFormulaPin,
   onExitToReading,
 }: BrilliantLessonPlayerProps) {
+  const growth = useOptionalGrowth();
+  const awardedStagesRef = useRef<Set<string>>(new Set());
+
   const [stageIdx, setStageIdx] = useState(0);
   const [intuitionChoice, setIntuitionChoice] = useState<string | null>(null);
   const [discoverySolved, setDiscoverySolved] = useState(false);
@@ -224,6 +228,36 @@ export function BrilliantLessonPlayer({
 
   const intuition = TOPIC_INTUITION_PROMPTS[topic.id];
   const intuitionSolved = intuitionChoice === intuition.correctId;
+
+  const awardStageXpOnce = useCallback(
+    (stageKey: 'intuition' | 'discovery' | 'recall', amount: number) => {
+      const fullKey = `${note.id}:${stageKey}`;
+      if (awardedStagesRef.current.has(fullKey)) return;
+      awardedStagesRef.current.add(fullKey);
+      growth?.addXp(amount);
+    },
+    [growth, note.id],
+  );
+
+  const handleSelectIntuition = useCallback(
+    (optId: string) => {
+      setIntuitionChoice(optId);
+      if (optId === intuition.correctId) {
+        awardStageXpOnce('intuition', 20);
+      }
+    },
+    [awardStageXpOnce, intuition.correctId],
+  );
+
+  const handleDiscoverySolved = useCallback(() => {
+    setDiscoverySolved(true);
+    awardStageXpOnce('discovery', 25);
+  }, [awardStageXpOnce]);
+
+  const handleClaimRecall = useCallback(() => {
+    setRecallClaimed(true);
+    awardStageXpOnce('recall', 15);
+  }, [awardStageXpOnce]);
 
   const earnedXp =
     (intuitionSolved ? 20 : 0) +
@@ -264,7 +298,7 @@ export function BrilliantLessonPlayer({
                       type="button"
                       className={`brilliant-intuition-opt ${stateClass}`}
                       aria-pressed={picked}
-                      onClick={() => setIntuitionChoice(opt.id)}
+                      onClick={() => handleSelectIntuition(opt.id)}
                     >
                       <RichMathText text={opt.labelTh} />
                     </button>
@@ -299,7 +333,7 @@ export function BrilliantLessonPlayer({
             </div>
             <GuidedMicroChallenge
               topicId={topic.id}
-              onSolved={() => setDiscoverySolved(true)}
+              onSolved={handleDiscoverySolved}
             />
           </div>
         ),
@@ -340,7 +374,7 @@ export function BrilliantLessonPlayer({
                         variant="emerald"
                         size="sm"
                         leftIcon={<CheckCircle2 size={15} aria-hidden="true" />}
-                        onClick={() => setRecallClaimed(true)}
+                        onClick={handleClaimRecall}
                       >
                         จำแม่นแล้ว (+15 XP)
                       </Button>
@@ -528,6 +562,9 @@ export function BrilliantLessonPlayer({
     recallClaimed,
     activeConceptIdx,
     earnedXp,
+    handleSelectIntuition,
+    handleDiscoverySolved,
+    handleClaimRecall,
   ]);
 
   const safeIdx = Math.min(stageIdx, stages.length - 1);

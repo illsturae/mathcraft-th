@@ -1,8 +1,9 @@
 import type { RefObject } from 'react';
 import { Link } from 'react-router-dom';
-import { Menu, Search, X } from 'lucide-react';
+import { CheckCircle2, Crown, Menu, Search, X } from 'lucide-react';
 import { ROUTES } from '../../app/routes';
 import type { BreadcrumbItem } from '../../app/routes';
+import { useOptionalGrowth } from '../../storage';
 import { Breadcrumbs } from './Breadcrumbs';
 
 export interface HeaderProps {
@@ -15,7 +16,7 @@ export interface HeaderProps {
 
 /**
  * Sticky 56px top bar with mobile drawer toggle (`nav-drawer-toggle`), compact mobile brand,
- * desktop breadcrumb trail, and quick-search trigger (`global-search-trigger`).
+ * desktop breadcrumb trail, Pro Pass pill (`header-pro-cta`), and quick-search trigger (`global-search-trigger`).
  */
 export function Header({
   breadcrumbs,
@@ -24,6 +25,9 @@ export function Header({
   onOpenSearch,
   drawerToggleRef,
 }: HeaderProps) {
+  const growth = useOptionalGrowth();
+  const isPro = growth?.isPro ?? false;
+
   return (
     <header className="app-header">
       <div className="header-left">
@@ -57,6 +61,23 @@ export function Header({
       </div>
 
       <div className="header-right">
+        <Link
+          to={ROUTES.PRICING}
+          className={`header-pro-cta${isPro ? ' header-pro-cta--active' : ''}`}
+          data-testid="header-pro-cta"
+          aria-label={isPro ? 'สถานะ Pro Pass เปิดใช้งานแล้ว' : 'อัปเกรดเป็น MathCraft TH Pro Pass'}
+        >
+          {isPro ? (
+            <CheckCircle2 size={14} strokeWidth={2.2} aria-hidden="true" />
+          ) : (
+            <Crown size={14} strokeWidth={2.2} aria-hidden="true" />
+          )}
+          <span className="header-pro-cta__short">{isPro ? 'Pro ✓' : 'Pro'}</span>
+          <span className="header-pro-cta__full">
+            {isPro ? 'Pro Pass ✓' : 'Pro · เริ่ม ฿166/ด.'}
+          </span>
+        </Link>
+
         <button
           type="button"
           className="btn btn--secondary header-search-btn"

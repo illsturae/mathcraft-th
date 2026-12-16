@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import type { ComponentType, ReactNode } from 'react';
+import type { ComponentType, MouseEvent, ReactNode } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import {
   BookOpen,
@@ -51,6 +51,8 @@ export interface SidebarNavProps {
   onClose: (options?: { restoreFocus?: boolean }) => void;
   /** Optional top extension slot (for M4/M6 TrackPicker). */
   sidebarTopSlot?: ReactNode;
+  /** Optional conversion/diagnostic promo slot rendered between primary nav and topic tree. */
+  sidebarPromoSlot?: ReactNode;
   /** Optional lower extension slot (for M4/M6 3-level IPST Topic Tree). */
   sidebarTreeSlot?: ReactNode;
 }
@@ -64,6 +66,7 @@ export function SidebarNav({
   isOpen,
   onClose,
   sidebarTopSlot,
+  sidebarPromoSlot,
   sidebarTreeSlot,
 }: SidebarNavProps) {
   const sidebarRef = useRef<HTMLElement>(null);
@@ -145,6 +148,12 @@ export function SidebarNav({
     }
   };
 
+  const handlePromoSlotClick = (event: MouseEvent<HTMLDivElement>) => {
+    if (isOpen && event.target instanceof HTMLElement && event.target.closest('a[href]')) {
+      onClose({ restoreFocus: false });
+    }
+  };
+
   return (
     <>
       {isOpen ? (
@@ -222,6 +231,12 @@ export function SidebarNav({
             );
           })}
         </nav>
+
+        {sidebarPromoSlot ? (
+          <div className="sidebar-slot sidebar-slot--promo" onClick={handlePromoSlotClick}>
+            {sidebarPromoSlot}
+          </div>
+        ) : null}
 
         {sidebarTreeSlot ? <div className="sidebar-slot">{sidebarTreeSlot}</div> : null}
 

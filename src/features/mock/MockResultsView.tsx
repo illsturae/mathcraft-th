@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CheckCircle2, RotateCcw, XCircle } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Crown, RotateCcw, XCircle } from 'lucide-react';
 import type { MockExamResult, TopicId } from '../../types';
 import { ROUTES } from '../../app/routes';
 import { Badge } from '../../components/ui/Badge';
@@ -9,8 +9,10 @@ import { Card } from '../../components/ui/Card';
 import { ProgressBar } from '../../components/ui/ProgressBar';
 import { RichMathText } from '../../components/math/RichMathText';
 import { getQuestionById, getTopicById } from '../../data/curriculum';
+import { useOptionalGrowth } from '../../storage';
 import { MarkSchemePanel } from '../practice/MarkSchemePanel';
 import './mock.css';
+import '../growth/growth.css';
 
 export interface MockResultsViewProps {
   result: MockExamResult;
@@ -23,6 +25,8 @@ export interface MockResultsViewProps {
  */
 export function MockResultsView({ result, onStartNew }: MockResultsViewProps) {
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
+  const growth = useOptionalGrowth();
+  const isPro = growth?.isPro ?? false;
 
   const pct = result.maxScore > 0 ? Math.round((result.score / result.maxScore) * 100) : 0;
   const scaled100 = result.maxScore > 0 ? Math.round((result.score / result.maxScore) * 1000) / 10 : 0;
@@ -32,6 +36,23 @@ export function MockResultsView({ result, onStartNew }: MockResultsViewProps) {
   const topicEntries = Object.entries(result.topicBreakdown) as Array<
     [TopicId, { correct: number; total: number; score: number; maxScore: number }]
   >;
+
+  const weakestEntry = topicEntries.reduce<
+    [TopicId, { correct: number; total: number; score: number; maxScore: number }] | null
+  >((weakest, current) => {
+    const currPct = current[1].total > 0 ? current[1].correct / current[1].total : 1;
+    if (!weakest) return current;
+    const weakPct = weakest[1].total > 0 ? weakest[1].correct / weakest[1].total : 1;
+    return currPct < weakPct ? current : weakest;
+  }, null);
+
+  const weakestTopicTitle = weakestEntry
+    ? (getTopicById(weakestEntry[0])?.titleTh ?? weakestEntry[0])
+    : 'บทที่ทำคะแนนได้น้อยที่สุด';
+  const weakestTopicPct =
+    weakestEntry && weakestEntry[1].total > 0
+      ? Math.round((weakestEntry[1].correct / weakestEntry[1].total) * 100)
+      : 0;
 
   const toggleReview = (qid: string) => {
     setExpandedIds((prev) => ({ ...prev, [qid]: !prev[qid] }));
@@ -132,6 +153,41 @@ export function MockResultsView({ result, onStartNew }: MockResultsViewProps) {
           ดูจุดแข็ง-จุดอ่อนทั้งหมด
         </Link>
       </div>
+
+      <aside
+        className="mock-pro-promo"
+        data-testid="mock-pro-upgrade-cta"
+        aria-label="ข้อแนะนำอัปคะแนนบทที่อ่อนที่สุดและแพ็กเกจ Pro Pass"
+      >
+        <div className="mock-pro-promo__copy">
+          <span className="mock-pro-promo__eyebrow">
+            <Crown size={14} aria-hidden="true" />
+            <span>
+              {isPro
+                ? 'Pro Pass พร้อมใช้งาน · แผนเจาะจุดอ่อนหลังจำลองสอบ'
+                : 'จุดที่ทำคะแนนหายมากที่สุดในรอบนี้'}
+            </span>
+          </span>
+          <p className="mock-pro-promo__title">
+            เร่งอุดรอยรั่วบท &ldquo;{weakestTopicTitle}&rdquo; (รอบนี้ทำได้ {weakestTopicPct}%)
+          </p>
+          <p className="mock-pro-promo__desc">
+            {isPro
+              ? 'นำจุดอ่อนจากรอบนี้ไปจัดตารางเร่งสปีด 14 วันและฝึกซ้ำจนความแม่นยำเกิน 80% ได้ทันที'
+              : 'อัปเกรด MathCraft TH Pro Pass (เฉลี่ย ฿166/เดือน) เพื่อปลดล็อกแผนเร่งสปีด 14 วันและฝึกซ้ำอุดบทอ่อนจนทะลุเป้าคณะ'}
+          </p>
+        </div>
+
+        <div className="mock-pro-promo__actions">
+          <Link to={ROUTES.PRICING} className="btn btn--primary btn--sm">
+            <span>{isPro ? 'จัดการสิทธิ์ Pro Pass' : 'ดูแพ็กเกจ Pro Pass'}</span>
+            <ArrowRight size={14} aria-hidden="true" />
+          </Link>
+          <Link to={ROUTES.DIAGNOSTIC} className="btn btn--secondary btn--sm">
+            สร้างแผนเร่งคะแนน 14 วัน
+          </Link>
+        </div>
+      </aside>
 
       <section className="editorial-section" aria-labelledby="mock-review-heading">
         <h2 id="mock-review-heading" className="editorial-section__title">

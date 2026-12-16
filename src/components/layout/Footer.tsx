@@ -12,6 +12,12 @@ export function Footer() {
         </p>
 
         <nav className="app-footer__links" aria-label="ลิงก์ท้ายหน้า">
+          <Link to={ROUTES.DIAGNOSTIC} className="app-footer__link">
+            วัดระดับ 3 นาที
+          </Link>
+          <Link to={ROUTES.PRICING} className="app-footer__link">
+            ราคา Pro Pass
+          </Link>
           <Link to={ROUTES.NOTES} className="app-footer__link">
             สรุปเนื้อหา
           </Link>

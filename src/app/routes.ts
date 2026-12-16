@@ -21,6 +21,8 @@ export const ROUTES = {
   FLASHCARDS: '/flashcards',
   MISTAKES: '/mistakes',
   PROGRESS: '/progress',
+  PRICING: '/pricing',
+  DIAGNOSTIC: '/diagnostic',
 } as const;
 
 export type RoutePattern = (typeof ROUTES)[keyof typeof ROUTES];
@@ -190,7 +192,7 @@ export interface FlashcardsRouteQuery {
 
 export interface FormulasRouteQuery {
   topic?: TopicId;
-  tab?: 'all' | 'pinned';
+  tab?: 'all' | 'pinned' | 'cram7';
 }
 
 export interface ProgressRouteQuery {
@@ -334,6 +336,28 @@ export function getRouteMeta(pathname: string): RouteMeta {
       titleTh: 'หน้าหลัก',
       documentTitle: `${APP_BRAND_TITLE} — สรุปเนื้อหา แล็บโต้ตอบ และคลังโจทย์คณิตศาสตร์ A-Level`,
       breadcrumbs: [{ labelTh: 'หน้าหลัก' }],
+    };
+  }
+
+  if (normalized === ROUTES.PRICING) {
+    return {
+      titleTh: 'แพ็กเกจ Pro Pass',
+      documentTitle: `แพ็กเกจ Pro Pass | ${APP_BRAND_TITLE}`,
+      breadcrumbs: [
+        { labelTh: 'หน้าหลัก', to: ROUTES.HOME },
+        { labelTh: 'แพ็กเกจ Pro Pass' },
+      ],
+    };
+  }
+
+  if (normalized === ROUTES.DIAGNOSTIC) {
+    return {
+      titleTh: 'วัดระดับ 3 นาที (6 ข้อ)',
+      documentTitle: `วัดระดับ 3 นาที (6 ข้อ) | ${APP_BRAND_TITLE}`,
+      breadcrumbs: [
+        { labelTh: 'หน้าหลัก', to: ROUTES.HOME },
+        { labelTh: 'วัดระดับ 3 นาที (6 ข้อ)' },
+      ],
     };
   }
 

@@ -17,6 +17,7 @@ import {
   recommendHighRoiTopics,
 } from '../../engine';
 import { useProgress } from '../../storage';
+import { ShareReadinessCard } from '../growth/ShareReadinessCard';
 import { BookmarksHubSection } from './BookmarksHubSection';
 import { DataPortabilityPanel } from './DataPortabilityPanel';
 import './progress.css';
@@ -86,6 +87,8 @@ export function StrengthsWeaknessesPage() {
           <span className="curriculum-stat-card__value">{store.mockExamHistory.length} ครั้ง</span>
         </div>
       </section>
+
+      <ShareReadinessCard headingLevel="h2" />
 
       <section className="editorial-section" aria-labelledby="traffic-light-heading">
         <div className="editorial-section__header">

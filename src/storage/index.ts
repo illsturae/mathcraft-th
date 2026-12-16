@@ -47,3 +47,41 @@ export {
   useProgress,
   type ProgressProviderProps,
 } from './ProgressContext';
+
+// Cycle 1 & 2: Growth, Pro Pass, Diagnostic & Retention Store & Context
+export {
+  DAILY_CHALLENGE_XP_REWARD,
+  GROWTH_STORAGE_KEY,
+  applyActivateProPlan,
+  applyAddXp,
+  applyClearDiagnosticResult,
+  applyDeactivatePro,
+  applyRecordDailyChallengeComplete,
+  applySaveDiagnosticResult,
+  applyToggleProDemo,
+  computeGrowthLevel,
+  createDefaultGrowthStore,
+  getDailySeedFromDateKey,
+  getLocalDateKey,
+  isProActive,
+  loadGrowthStore,
+  sanitizeGrowthStore,
+  saveGrowthStore,
+  type DiagnosticChapterScore,
+  type DiagnosticResultSnapshot,
+  type GrowthStoreV1,
+  type PaidProPlanId,
+  type PaymentMethodId,
+  type ProPlanId,
+  type ProStatus,
+} from './growthStore';
+
+export {
+  EnsureGrowthProvider,
+  GrowthProvider,
+  useGrowth,
+  useOptionalGrowth,
+  type GrowthContextValue,
+  type GrowthProviderProps,
+} from './GrowthContext';
+

@@ -1,6 +1,17 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { BookOpen, CheckCircle2, ClipboardList, FlaskConical, PenTool, Sigma, Timer } from 'lucide-react';
+import {
+  ArrowRight,
+  BookOpen,
+  CheckCircle2,
+  ClipboardList,
+  Compass,
+  Crown,
+  FlaskConical,
+  PenTool,
+  Sigma,
+  Timer,
+} from 'lucide-react';
 import {
   ROUTES,
   buildLabPath,
@@ -23,9 +34,11 @@ import {
 } from '../../data/curriculum';
 import { computeTopicMastery } from '../../engine';
 import { useProgress } from '../../storage';
+import { DailyChallengeCard } from '../growth/DailyChallengeCard';
 import { HeroInteractiveHook } from './HeroInteractiveHook';
 import { TcasScorePredictor } from './TcasScorePredictor';
 import './curriculum.css';
+import '../growth/growth.css';
 
 const MASTERY_BADGE_VARIANT: Record<'green' | 'amber' | 'red' | 'unrated', 'emerald' | 'amber' | 'crimson' | 'neutral'> = {
   green: 'emerald',
@@ -133,6 +146,8 @@ export function HomePage() {
 
       <TcasScorePredictor />
 
+      <DailyChallengeCard />
+
       <section className="curriculum-stats-row" aria-label="สรุปความก้าวหน้าในสายสอบปัจจุบัน">
         <div className="curriculum-stat-card">
           <span className="curriculum-stat-card__label">ชีทสรุปที่เรียนจบแล้ว</span>
@@ -153,6 +168,56 @@ export function HomePage() {
         <div className="curriculum-stat-card">
           <span className="curriculum-stat-card__label">ข้อผิดพลาดรอทบทวน</span>
           <span className="curriculum-stat-card__value">{activeMistakes} ข้อ</span>
+        </div>
+      </section>
+
+      <section
+        className="home-roi-strip"
+        data-testid="home-roi-conversion-strip"
+        aria-labelledby="home-roi-heading"
+      >
+        <div className="home-roi-strip__top">
+          <div>
+            <p className="home-roi-strip__eyebrow">
+              คุ้มค่ากว่ากวดวิชาชั้นนำ · จ่ายครั้งเดียว ไม่มีต่ออายุอัตโนมัติ
+            </p>
+            <h2 id="home-roi-heading" className="home-roi-strip__title">
+              เริ่มวัดระดับ 3 นาทีหาจุดอ่อน แล้วปลดล็อก TCAS All-Pass ในราคา ฿166/เดือน
+            </h2>
+          </div>
+
+          <div className="home-roi-strip__actions">
+            <Link to={ROUTES.DIAGNOSTIC} className="btn btn--primary btn--sm">
+              <Compass size={15} aria-hidden="true" />
+              <span>วัดระดับ 3 นาทีฟรี</span>
+            </Link>
+            <Link to={ROUTES.PRICING} className="btn btn--secondary btn--sm">
+              <Crown size={15} aria-hidden="true" />
+              <span>เทียบราคา Pro Pass</span>
+              <ArrowRight size={14} aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+
+        <div className="home-roi-strip__grid">
+          <div className="home-roi-card">
+            <h3 className="home-roi-card__title">ประหยัดกว่ากวดวิชา ฿4,900/คอร์ส</h3>
+            <p className="home-roi-card__desc">
+              TCAS All-Pass รายปีเพียง ฿1,990 ครอบคลุมทั้งคณิต 1 (61) และคณิต 2 (62) เฉลี่ยวันละไม่ถึง 6 บาท
+            </p>
+          </div>
+          <div className="home-roi-card">
+            <h3 className="home-roi-card__title">รู้จุดอ่อนจริงใน 6 ข้อ (3 นาที)</h3>
+            <p className="home-roi-card__desc">
+              ได้กราฟวินิจฉัยรายบทและแผนเร่งสปีด 14 วัน ลิงก์ตรงเข้าโหมด Brilliant และแล็บ SVG ทันที
+            </p>
+          </div>
+          <div className="home-roi-card">
+            <h3 className="home-roi-card__title">ผู้ปกครองสบายใจ 100%</h3>
+            <p className="home-roi-card__desc">
+              รองรับ PromptPay QR และ 7-Eleven ไม่ผูกบัตรต่ออายุอัตโนมัติ พร้อมรับประกันคืนเงินใน 7 วัน
+            </p>
+          </div>
         </div>
       </section>
 

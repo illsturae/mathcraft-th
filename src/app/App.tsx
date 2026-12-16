@@ -1,4 +1,4 @@
-import { ProgressProvider } from '../storage';
+import { GrowthProvider, ProgressProvider } from '../storage';
 import { ErrorBoundary } from './ErrorBoundary';
 import { AppRouter } from './router';
 
@@ -7,7 +7,9 @@ export function App() {
   return (
     <ErrorBoundary>
       <ProgressProvider>
-        <AppRouter />
+        <GrowthProvider>
+          <AppRouter />
+        </GrowthProvider>
       </ProgressProvider>
     </ErrorBoundary>
   );

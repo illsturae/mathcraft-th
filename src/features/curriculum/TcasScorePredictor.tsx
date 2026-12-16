@@ -1,68 +1,17 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CalendarClock, Crosshair, TrendingUp } from 'lucide-react';
-import type { ExamTrackId } from '../../types';
+import { ArrowRight, CalendarClock, Compass, Crosshair, TrendingUp } from 'lucide-react';
 import { ROUTES } from '../../app/routes';
 import { Badge } from '../../components/ui/Badge';
 import { ALL_NOTES, ALL_QUESTIONS, TOPICS } from '../../data/curriculum';
 import { computeAllTopicsMastery, computeOverallReadiness } from '../../engine';
-import { useProgress } from '../../storage';
-
-interface TargetFacultyGoal {
-  id: string;
-  labelTh: string;
-  sublabelTh: string;
-  trackId: ExamTrackId;
-  targetScore: number;
-  nationalMean: number;
-}
-
-const FACULTY_GOALS: readonly TargetFacultyGoal[] = [
-  {
-    id: 'med-kotsp',
-    labelTh: 'แพทย์ / ทันตะ กสพท.',
-    sublabelTh: 'คณิต 1 (รหัส 61)',
-    trackId: 'a-level-math1',
-    targetScore: 65,
-    nationalMean: 20.4,
-  },
-  {
-    id: 'eng-chula',
-    labelTh: 'วิศวะ จุฬาฯ / ชั้นนำ',
-    sublabelTh: 'คณิต 1 (รหัส 61)',
-    trackId: 'a-level-math1',
-    targetScore: 60,
-    nationalMean: 20.4,
-  },
-  {
-    id: 'cs-ai',
-    labelTh: 'วิทย์-คอม / AI / ดาต้า',
-    sublabelTh: 'คณิต 1 (รหัส 61)',
-    trackId: 'a-level-math1',
-    targetScore: 55,
-    nationalMean: 20.4,
-  },
-  {
-    id: 'bba-econ',
-    labelTh: 'บัญชี / บริหาร / เศรษฐศาสตร์',
-    sublabelTh: 'คณิต 2 (รหัส 62)',
-    trackId: 'a-level-math2',
-    targetScore: 68,
-    nationalMean: 21.8,
-  },
-];
-
-const FACULTY_STORAGE_KEY = 'mathcraft_th_target_faculty';
-
-function loadSavedFacultyId(): string {
-  try {
-    const raw = window.localStorage.getItem(FACULTY_STORAGE_KEY);
-    if (raw && FACULTY_GOALS.some((g) => g.id === raw)) return raw;
-  } catch {
-    // Ignore restricted storage environments
-  }
-  return FACULTY_GOALS[0].id;
-}
+import { useOptionalGrowth, useProgress } from '../../storage';
+import {
+  FACULTY_GOALS,
+  loadSavedFacultyId,
+  saveFacultyId,
+  type TargetFacultyGoal,
+} from '../growth/facultyGoals';
 
 function getDaysUntilNextALevel(): number {
   const now = new Date();
@@ -77,10 +26,13 @@ function getDaysUntilNextALevel(): number {
 
 /**
  * TCAS A-Level Target Faculty Score Predictor & Exam Countdown.
- * Translates raw study activity into an actionable score forecast vs. Thailand's national average.
+ * Translates raw study activity or 3-minute diagnostic results into an actionable
+ * score forecast vs. Thailand's national average.
  */
 export function TcasScorePredictor() {
   const { store, setActiveTrack } = useProgress();
+  const growth = useOptionalGrowth();
+  const diagnosticResult = growth?.store.diagnosticResult ?? null;
   const [facultyId, setFacultyId] = useState<string>(() => loadSavedFacultyId());
 
   const goal = useMemo(
@@ -112,10 +64,13 @@ export function TcasScorePredictor() {
       const practiceScore = Math.round(readiness.overallAccuracyPct * 0.78);
       estimatedScore = Math.min(98, Math.max(12, practiceScore + coverageBonus));
       sourceLabelTh = `ประเมินจากความแม่นยำ ${readiness.overallAccuracyPct}% (${readiness.totalAttempted} ข้อ) + ชีทสรุปที่เรียนแล้ว`;
+    } else if (diagnosticResult) {
+      estimatedScore = diagnosticResult.calibratedScore;
+      sourceLabelTh = `คาลิเบรตจากแบบวัดระดับ 3 นาที (ถูก ${diagnosticResult.correctCount}/${diagnosticResult.totalQuestions} ข้อ) · มีโอกาสเพิ่ม +${diagnosticResult.projectedJumpMin}–${diagnosticResult.projectedJumpMax} คะแนนใน 14 วัน`;
     } else {
       // Honest baseline anchored near national mean before diagnostic attempts
       estimatedScore = Math.round(goal.nationalMean + noteCoverage * 12 + readiness.totalCorrect * 2);
-      sourceLabelTh = 'ค่าตั้งต้นอิงค่าเฉลี่ยประเทศ — ทำโจทย์อย่างน้อย 3 ข้อหรือสอบ Mini-Mock เพื่อคาลิเบรตคะแนนจริง';
+      sourceLabelTh = 'ค่าตั้งต้นอิงค่าเฉลี่ยประเทศ — ทำแบบวัดระดับ 3 นาที (6 ข้อ) หรือโจทย์อย่างน้อย 3 ข้อเพื่อคาลิเบรตคะแนนจริง';
     }
 
     const gap = Math.max(0, goal.targetScore - estimatedScore);
@@ -125,15 +80,18 @@ export function TcasScorePredictor() {
       sourceLabelTh,
       readiness,
     };
-  }, [store.questionAttempts, store.completedSubtopics.length, store.mockExamHistory, goal.nationalMean, goal.targetScore]);
+  }, [
+    store.questionAttempts,
+    store.completedSubtopics.length,
+    store.mockExamHistory,
+    diagnosticResult,
+    goal.nationalMean,
+    goal.targetScore,
+  ]);
 
   const handleSelectFaculty = (nextGoal: TargetFacultyGoal) => {
     setFacultyId(nextGoal.id);
-    try {
-      window.localStorage.setItem(FACULTY_STORAGE_KEY, nextGoal.id);
-    } catch {
-      // Ignore storage errors
-    }
+    saveFacultyId(nextGoal.id);
     if (store.activeTrack !== nextGoal.trackId) {
       setActiveTrack(nextGoal.trackId);
     }
@@ -186,7 +144,7 @@ export function TcasScorePredictor() {
         <div className="tcas-meter-stats">
           <div className="tcas-score-big">
             <span className="tcas-score-big__label">คะแนนคาดการณ์ปัจจุบัน</span>
-            <div className="tcas-score-big__value tabular-nums">
+            <div className="tcas-score-big__value tabular-nums" data-testid="tcas-predicted-score">
               {projection.estimatedScore}
               <span> / 100</span>
             </div>
@@ -237,7 +195,15 @@ export function TcasScorePredictor() {
             </span>
           </span>
           <div className="tcas-predictor__actions">
-            <Link to={`${ROUTES.TARGET_TEST}?mode=weak`} className="btn btn--primary btn--sm">
+            <Link
+              to={ROUTES.DIAGNOSTIC}
+              className="btn btn--primary btn--sm"
+              data-testid="home-diagnostic-cta"
+            >
+              <Compass size={14} aria-hidden="true" />
+              <span>วัดระดับ 3 นาที (6 ข้อ)</span>
+            </Link>
+            <Link to={`${ROUTES.TARGET_TEST}?mode=weak`} className="btn btn--secondary btn--sm">
               <span>จัดชุดฝึกปิดจุดอ่อน</span>
               <ArrowRight size={14} aria-hidden="true" />
             </Link>

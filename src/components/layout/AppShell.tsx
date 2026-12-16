@@ -121,6 +121,8 @@ export interface AppShellProps {
   onOpenSearch?: () => void;
   /** Optional sidebar top slot (M4/M6 TrackPicker). */
   sidebarTopSlot?: ReactNode;
+  /** Optional sidebar promo slot rendered between primary nav and topic tree. */
+  sidebarPromoSlot?: ReactNode;
   /** Optional sidebar tree slot (M4/M6 3-level IPST Topic Tree). */
   sidebarTreeSlot?: ReactNode;
 }
@@ -140,6 +142,7 @@ export function AppShell({
   onDismissStorageWarning,
   onOpenSearch,
   sidebarTopSlot,
+  sidebarPromoSlot,
   sidebarTreeSlot,
 }: AppShellProps) {
   const location = useLocation();
@@ -294,6 +297,7 @@ export function AppShell({
         isOpen={isDrawerOpen}
         onClose={handleCloseDrawer}
         sidebarTopSlot={sidebarTopSlot}
+        sidebarPromoSlot={sidebarPromoSlot}
         sidebarTreeSlot={sidebarTreeSlot}
       />
 
